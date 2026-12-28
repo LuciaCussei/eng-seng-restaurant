@@ -31,13 +31,15 @@ export function AboutPage({
   const navigate = useNavigate();
   const { t } = useI18n();
   const { ref: photoRef, isVisible: photoVisible } = useRevealInView<HTMLDivElement>({
-    immediate: true,
-    threshold: 0.01,
+    immediate: false,
+    threshold: 0.04,
+    rootMargin: "0px 0px -30px 0px",
   });
 
   const { ref: interiorPhotoRef, isVisible: interiorPhotoVisible } = useRevealInView<HTMLDivElement>({
-    immediate: true,
-    threshold: 0.01,
+    immediate: false,
+    threshold: 0.04,
+    rootMargin: "0px 0px -30px 0px",
   });
 
   const { ref: cornerPhotoRef, isVisible: cornerPhotoVisible } = useRevealInView<HTMLDivElement>({
@@ -116,7 +118,7 @@ export function AboutPage({
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
               <div
                 ref={photoRef}
-                className={`karam-fx karam-fx--tilt ${
+                className={`karam-fx karam-fx--prism-left ${
                   photoVisible ? "karam-fx--visible" : ""
                 } overflow-hidden rounded-2xl border-2 border-[#e7c673]/75 karam-adaptive-slot shadow-2xl`}
               >
@@ -135,7 +137,7 @@ export function AboutPage({
 
               <div
                 ref={interiorPhotoRef}
-                className={`karam-fx karam-fx--tilt ${
+                className={`karam-fx karam-fx--prism-right ${
                   interiorPhotoVisible ? "karam-fx--visible" : ""
                 } overflow-hidden rounded-2xl border-2 border-[#e7c673]/75 karam-adaptive-slot shadow-2xl`}
               >

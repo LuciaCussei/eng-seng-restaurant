@@ -13,11 +13,6 @@ function prefersReducedMotion(): boolean {
   );
 }
 
-/**
- * Shared singleton IntersectionObserver pool keyed by `${threshold}|${rootMargin}`
- * plus a paced sequential reveal queue so fast/hard scrolling reveals cards smoothly
- * one by one in DOM reading order instead of dumping them all at once or skipping past.
- */
 interface RevealMeta {
   callback: () => void;
   queueKey?: string;
@@ -122,7 +117,6 @@ function observeReveal(
           }
         }
 
-        // Sort burst entries in top-to-bottom, left-to-right reading order
         if (triggered.length > 1) {
           triggered.sort((a, b) =>
             Math.abs(a.top - b.top) > 12 ? a.top - b.top : a.left - b.left
@@ -161,7 +155,7 @@ function observeReveal(
 
 /**
  * Passive safety-net sweep that runs briefly after momentum scroll stops
- * so zero card can ever remain invisible on iOS Safari or Android Chrome.
+ * so elements already inside or scrolled past the viewport never stay hidden.
  */
 const safetySweepCallbacks = new Map<Element, () => void>();
 let safetyListening = false;
@@ -176,7 +170,7 @@ function runSafetySweep() {
       continue;
     }
     const rect = node.getBoundingClientRect();
-    if (rect.top < vh + 120 || rect.bottom < 0) {
+    if (rect.height > 0 && (rect.top < vh * 0.94 || rect.bottom < 0)) {
       safetySweepCallbacks.delete(node);
       reveal();
     }
@@ -185,7 +179,7 @@ function runSafetySweep() {
 
 function scheduleSafetySweep() {
   if (safetyTimer !== null) window.clearTimeout(safetyTimer);
-  safetyTimer = window.setTimeout(runSafetySweep, 90);
+  safetyTimer = window.setTimeout(runSafetySweep, 80);
 }
 
 function registerSafetySweep(node: Element, reveal: () => void): () => void {
@@ -210,148 +204,9 @@ function registerSafetySweep(node: Element, reveal: () => void): () => void {
 }
 
 /**
- * Shared singleton passive scroll coordinator so ONLY currently visible
- * ParallaxFrame elements read geometry or update transforms per rAF tick.
- */
-interface ParallaxEntry {
-  node: HTMLElement;
-  strength: number;
-  inView: boolean;
-  lastOffset: number;
-}
-
-const parallaxRegistry = new Set<ParallaxEntry>();
-const parallaxNodeMap = new Map<Element, ParallaxEntry>();
-let parallaxObserver: IntersectionObserver | null = null;
-let parallaxListening = false;
-let parallaxRaf: number | null = null;
-
-function ensureParallaxObserver(): IntersectionObserver | null {
-  if (typeof IntersectionObserver === "undefined") return null;
-  if (!parallaxObserver) {
-    parallaxObserver = new IntersectionObserver(
-      (entries) => {
-        let becameVisible = false;
-        for (const ioEntry of entries) {
-          const item = parallaxNodeMap.get(ioEntry.target);
-          if (!item) continue;
-          if (ioEntry.isIntersecting && !item.inView) {
-            becameVisible = true;
-          }
-          item.inView = ioEntry.isIntersecting;
-        }
-        if (becameVisible) scheduleParallaxFlush();
-      },
-      { rootMargin: "180px 0px 180px 0px" }
-    );
-  }
-  return parallaxObserver;
-}
-
-function isTouchOrCompactViewport(): boolean {
-  if (typeof window === "undefined") return true;
-  return (
-    window.innerWidth < 768 ||
-    window.matchMedia("(pointer: coarse)").matches
-  );
-}
-
-function flushParallaxFrames() {
-  parallaxRaf = null;
-  if (typeof window === "undefined" || prefersReducedMotion() || isTouchOrCompactViewport()) {
-    return;
-  }
-
-  const vh = Math.max(window.innerHeight || 1, 1);
-
-  // Phase 1: Batch all DOM geometry reads first (zero forced reflow interleaving)
-  const pendingWrites: Array<{ entry: ParallaxEntry; offset: number }> = [];
-  for (const entry of parallaxRegistry) {
-    if (!entry.inView) continue;
-
-    const rect = entry.node.getBoundingClientRect();
-    if (rect.bottom < -180 || rect.top > vh + 180) {
-      entry.inView = false;
-      continue;
-    }
-
-    const center = rect.top + rect.height * 0.5;
-    const ratio = Math.max(
-      -1,
-      Math.min(1, (center - vh * 0.5) / (vh * 0.65 + rect.height * 0.3))
-    );
-    const offset = Math.round(ratio * -entry.strength * 10) / 10;
-    if (offset !== entry.lastOffset) {
-      pendingWrites.push({ entry, offset });
-    }
-  }
-
-  // Phase 2: Batch all GPU transform writes together
-  for (const { entry, offset } of pendingWrites) {
-    entry.lastOffset = offset;
-    entry.node.style.transform = `translate3d(0, ${offset}px, 0) scale(1.045)`;
-  }
-}
-
-function scheduleParallaxFlush() {
-  if (parallaxRaf !== null || isTouchOrCompactViewport()) return;
-  let hasVisible = false;
-  for (const entry of parallaxRegistry) {
-    if (entry.inView) {
-      hasVisible = true;
-      break;
-    }
-  }
-  if (!hasVisible) return;
-  parallaxRaf = window.requestAnimationFrame(flushParallaxFrames);
-}
-
-function registerParallax(entry: ParallaxEntry) {
-  if (typeof window === "undefined" || prefersReducedMotion() || isTouchOrCompactViewport()) {
-    return;
-  }
-  parallaxRegistry.add(entry);
-  parallaxNodeMap.set(entry.node, entry);
-
-  const observer = ensureParallaxObserver();
-  if (observer) {
-    observer.observe(entry.node);
-  }
-
-  if (!parallaxListening) {
-    parallaxListening = true;
-    window.addEventListener("scroll", scheduleParallaxFlush, { passive: true });
-    window.addEventListener("resize", scheduleParallaxFlush, { passive: true });
-  }
-  scheduleParallaxFlush();
-}
-
-function unregisterParallax(entry: ParallaxEntry) {
-  parallaxRegistry.delete(entry);
-  parallaxNodeMap.delete(entry.node);
-  parallaxObserver?.unobserve(entry.node);
-
-  if (parallaxRegistry.size === 0) {
-    if (parallaxObserver) {
-      parallaxObserver.disconnect();
-      parallaxObserver = null;
-    }
-    if (parallaxListening) {
-      parallaxListening = false;
-      window.removeEventListener("scroll", scheduleParallaxFlush);
-      window.removeEventListener("resize", scheduleParallaxFlush);
-      if (parallaxRaf !== null) {
-        window.cancelAnimationFrame(parallaxRaf);
-        parallaxRaf = null;
-      }
-    }
-  }
-}
-
-/**
- * Lightweight shared-observer hook for viewport-triggered reveals.
- * Supports paced sequential one-by-one queues during fast scrolls and
- * guarantees no card ever stays hidden past momentum scroll settle.
+ * Shared-observer hook for smooth viewport-triggered CSS reveals.
+ * `immediate` uses a double-rAF flip so above-the-fold elements still animate smoothly
+ * on initial mount instead of skipping their CSS transition.
  */
 export function useRevealInView<T extends HTMLElement = HTMLDivElement>(
   options?: {
@@ -365,22 +220,33 @@ export function useRevealInView<T extends HTMLElement = HTMLDivElement>(
 ) {
   const ref = useRef<T>(null);
   const immediate = options?.immediate ?? false;
-  const threshold = options?.threshold ?? 0.01;
-  const rootMargin = options?.rootMargin ?? "0px 0px 420px 0px";
+  const threshold = options?.threshold ?? 0.04;
+  const rootMargin = options?.rootMargin ?? "0px 0px -36px 0px";
   const queueKey = options?.queueKey;
   const queuePaceMs = options?.queuePaceMs ?? 0;
   const maxQueueMs = Math.min(options?.maxQueueMs ?? 180, 220);
 
-  const [isVisible, setIsVisible] = useState<boolean>(
-    () => immediate || prefersReducedMotion()
-  );
+  const [isVisible, setIsVisible] = useState<boolean>(() => prefersReducedMotion());
 
   useEffect(() => {
-    if (immediate || isVisible) return;
+    if (isVisible) return;
 
     if (prefersReducedMotion()) {
       setIsVisible(true);
       return;
+    }
+
+    if (immediate) {
+      let raf2: number | null = null;
+      const raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          setIsVisible(true);
+        });
+      });
+      return () => {
+        window.cancelAnimationFrame(raf1);
+        if (raf2 !== null) window.cancelAnimationFrame(raf2);
+      };
     }
 
     const node = ref.current;
@@ -389,6 +255,9 @@ export function useRevealInView<T extends HTMLElement = HTMLDivElement>(
     let mounted = true;
     let revealed = false;
     let cancelPending: (() => void) | null = null;
+    let rafReveal1: number | null = null;
+    let rafReveal2: number | null = null;
+
     const trigger = () => {
       if (!mounted || revealed) return;
       revealed = true;
@@ -396,17 +265,23 @@ export function useRevealInView<T extends HTMLElement = HTMLDivElement>(
     };
 
     const rect = node.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.98) {
-      if (rect.bottom < 0 || !queueKey || queuePaceMs <= 0) {
-        trigger();
-      } else {
-        cancelPending = schedulePacedCallback(
-          { callback: trigger, queueKey, queuePaceMs, maxQueueMs },
-          false
-        );
-      }
+    if (rect.height > 0 && rect.top < window.innerHeight * 0.92) {
+      rafReveal1 = window.requestAnimationFrame(() => {
+        rafReveal2 = window.requestAnimationFrame(() => {
+          if (rect.bottom < 0 || !queueKey || queuePaceMs <= 0) {
+            trigger();
+          } else {
+            cancelPending = schedulePacedCallback(
+              { callback: trigger, queueKey, queuePaceMs, maxQueueMs },
+              false
+            );
+          }
+        });
+      });
       return () => {
         mounted = false;
+        if (rafReveal1 !== null) window.cancelAnimationFrame(rafReveal1);
+        if (rafReveal2 !== null) window.cancelAnimationFrame(rafReveal2);
         cancelPending?.();
       };
     }
@@ -462,15 +337,15 @@ export function MaskedTextReveal({
   text,
   mode = "words",
   delayMs = 0,
-  staggerMs = 36,
+  staggerMs = 42,
   className = "",
   unitClassName = "",
   immediate = false,
 }: MaskedTextRevealProps) {
   const { ref, isVisible } = useRevealInView<HTMLSpanElement>({
     immediate,
-    threshold: 0.01,
-    rootMargin: "0px 0px 180px 0px",
+    threshold: 0.02,
+    rootMargin: "0px 0px -24px 0px",
   });
 
   if (mode === "block") {
@@ -549,8 +424,8 @@ export function StaggerItem({
 }: StaggerItemProps) {
   const { ref, isVisible } = useRevealInView<HTMLDivElement>({
     immediate,
-    threshold: 0.01,
-    rootMargin: "0px 0px 180px 0px",
+    threshold: 0.04,
+    rootMargin: "0px 0px -32px 0px",
     queueKey,
     queuePaceMs,
   });
@@ -578,29 +453,14 @@ interface ParallaxFrameProps {
 }
 
 /**
- * Subtle, controlled section-locked scroll parallax frame driven by a single
- * shared rAF scroll listener and viewport IntersectionObserver.
+ * Clean pass-through image frame wrapper (zero scroll-frame layout reads or jank).
  */
 export function ParallaxFrame({
   children,
-  strength = 14,
   className = "",
 }: ParallaxFrameProps) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    const entry: ParallaxEntry = { node, strength, inView: false, lastOffset: Number.NaN };
-    registerParallax(entry);
-    return () => {
-      unregisterParallax(entry);
-      node.style.transform = "";
-    };
-  }, [strength]);
-
   return (
-    <div ref={ref} className={`karam-parallax-inner ${className}`}>
+    <div className={`karam-parallax-inner ${className}`}>
       {children}
     </div>
   );

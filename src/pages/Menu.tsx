@@ -10,9 +10,7 @@ import { SocialLinks } from "../components/SocialLinks";
 import { MENU_CATEGORIES, MENU_ITEMS, type MenuDishItem } from "../data/dishes";
 import { useI18n } from "../i18n/I18nContext";
 import { getCategoryLabel, getLocalizedDish } from "../i18n/menuArabic";
-import { getMenuImageSources } from "../utils/imagePaths";
 import { preloadResponsiveImage } from "../utils/imagePreloader";
-import { getMenuPhotoClarityClass } from "../utils/menuPhotoClarity";
 import { openCookiePreferences } from "../utils/cookieConsent";
 
 interface MenuPageProps {
@@ -62,14 +60,12 @@ const MenuDishCard = memo(function MenuDishCard({
   const localized = getLocalizedDish(item, code);
   const fxClass = MENU_FX_VARIANTS[fxIndex % MENU_FX_VARIANTS.length];
   const hasPhoto = Boolean(item.image) && !item.isPhotoPending;
-  const imgSources = getMenuImageSources(item.image, "(max-width: 767px) 94vw, 520px");
   const { ref, isVisible } = useRevealInView<HTMLElement>({
     immediate: isAboveFold,
-    threshold: 0.02,
-    rootMargin: "0px 0px -18px 0px",
+    threshold: 0.04,
+    rootMargin: "0px 0px -24px 0px",
   });
 
-  // Lookahead preloader so upcoming menu photos are decoded well before scrolling into view
   useEffect(() => {
     if (!hasPhoto || isAboveFold) return;
     const node = ref.current;
@@ -79,17 +75,17 @@ const MenuDishCard = memo(function MenuDishCard({
         if (entries.some((e) => e.isIntersecting)) {
           observer.disconnect();
           void preloadResponsiveImage({
-            webpMobile: imgSources.webpMobile,
-            webpDesktop: imgSources.src,
+            webpMobile: item.image,
+            webpDesktop: item.image,
             mobileBreakpointW: 480,
           });
         }
       },
-      { rootMargin: "0px 0px 1200px 0px", threshold: 0.01 },
+      { rootMargin: "0px 0px 450px 0px", threshold: 0.01 },
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [hasPhoto, isAboveFold, imgSources.webpMobile, imgSources.src, ref]);
+  }, [hasPhoto, isAboveFold, item.image, ref]);
 
   if (!hasPhoto) {
     return (
@@ -134,7 +130,7 @@ const MenuDishCard = memo(function MenuDishCard({
     <article
       ref={ref}
       className={`${
-        isAboveFold || isVisible ? "karam-card-visible " : ""
+        isVisible ? "karam-card-visible " : ""
       }karam-menu-card karam-card-glass flex h-full flex-col overflow-hidden rounded-[26px] transition-shadow duration-200 hover:shadow-[0_18px_40px_rgba(0,0,0,0.42),0_0_0_1px_rgba(255,248,228,0.38)]`}
     >
       {/* Large, crisp, text-free food photograph with GPU directional reveal */}
@@ -149,13 +145,12 @@ const MenuDishCard = memo(function MenuDishCard({
           aria-label={t.menu.viewPhotoAria(localized.name)}
           style={{ transitionDelay: isVisible ? `${staggerMs}ms` : "0ms" }}
           className={`group relative block aspect-square w-full cursor-pointer overflow-hidden rounded-[9%] karam-adaptive-slot focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fbf0c4] karam-fx ${fxClass} ${
-            isAboveFold || isVisible ? "karam-fx--visible" : ""
+            isVisible ? "karam-fx--visible" : ""
           }`}
         >
           <SafeImage
-            src={imgSources.src ?? item.image}
-            webpSrcSet={imgSources.webpSrcSet}
-            sizes={imgSources.sizes}
+            src={item.image}
+            sizes="(max-width: 767px) 94vw, 520px"
             fallbackSrc={item.image}
             width={960}
             height={960}
@@ -163,7 +158,7 @@ const MenuDishCard = memo(function MenuDishCard({
             loading={fxIndex < 4 ? "eager" : "lazy"}
             fetchPriority={isAboveFold && fxIndex < 2 ? "high" : "auto"}
             decoding="async"
-            className={`karam-fx-img ${getMenuPhotoClarityClass(item.id)} block h-full w-full object-cover object-center`}
+            className="karam-fx-img karam-menu-vivid block h-full w-full object-cover object-center"
           />
         </button>
       </div>
@@ -246,23 +241,6 @@ export function MenuPage({
     return () => observer.disconnect();
   }, [hasMoreSections, allSections.length]);
 
-  // Warm the first 4 visible category dish photos immediately on mount or category change
-  useEffect(() => {
-    const firstWithPhotos = allSections
-      .flatMap((s) => s.items)
-      .filter((i) => i.image && !i.isPhotoPending)
-      .slice(0, 4);
-    for (let idx = 0; idx < firstWithPhotos.length; idx++) {
-      const target = getMenuImageSources(firstWithPhotos[idx].image, "(max-width: 767px) 94vw, 520px");
-      void preloadResponsiveImage({
-        webpMobile: target.webpMobile,
-        webpDesktop: target.src,
-        mobileBreakpointW: 480,
-        high: idx < 2,
-      });
-    }
-  }, [allSections]);
-
   const handleOpenPhotoIndex = useCallback((index: number) => {
     setLightboxIndex(index);
   }, []);
@@ -288,7 +266,7 @@ export function MenuPage({
             caption: localized.name,
             price: item.price,
             roundCorners: true,
-            imgClassName: getMenuPhotoClarityClass(item.id),
+            imgClassName: "karam-menu-vivid",
           });
         }
       }

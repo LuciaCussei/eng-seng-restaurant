@@ -401,10 +401,10 @@ a,
 
 .karam-text-unit {
   opacity: 0;
-  transform: translate3d(0, 0.92em, 0);
+  transform: translate3d(0, 1.05em, 0);
   transition:
-    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.42s ease-out;
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.52s ease-out;
 }
 
 .karam-text-mask--visible .karam-text-unit {
@@ -415,10 +415,10 @@ a,
 /* Silky staggered card/section reveal (GPU transform + opacity only) */
 .karam-stagger-reveal {
   opacity: 0;
-  transform: translate3d(0, 26px, 0) scale(0.978);
+  transform: translate3d(0, 32px, 0) scale(0.97);
   transition:
-    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .karam-stagger-reveal--visible {
@@ -431,16 +431,16 @@ a,
 .karam-typo-fade {
   opacity: 0;
   transition:
-    opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.64s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .karam-typo-rise {
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 22px, 0);
 }
 
 .karam-typo-fade {
-  transform: translate3d(0, 14px, 0);
+  transform: translate3d(0, 16px, 0);
 }
 
 .karam-stagger-reveal--visible .karam-typo-rise,
@@ -453,12 +453,12 @@ a,
 
 .karam-stagger-reveal--visible .karam-typo-rise,
 .karam-card-visible .karam-typo-rise {
-  transition-delay: 65ms;
+  transition-delay: 80ms;
 }
 
 .karam-stagger-reveal--visible .karam-typo-fade,
 .karam-card-visible .karam-typo-fade {
-  transition-delay: 120ms;
+  transition-delay: 140ms;
 }
 
 /* Clean pass-through wrapper without forced GPU memory allocation */
@@ -491,12 +491,12 @@ a,
   opacity: 0;
   backface-visibility: hidden;
   transition:
-    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .karam-fx .karam-fx-img {
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .karam-fx::after {
@@ -515,105 +515,105 @@ a,
 }
 
 .karam-fx--aperture {
-  transform: translate3d(0, 36px, 0) scale(0.93);
+  transform: translate3d(0, 52px, 0) scale(0.93);
 }
 .karam-fx--aperture .karam-fx-img {
   transform: scale(1.08);
 }
 
 .karam-fx--horizon {
-  transform: translate3d(0, 52px, 0) scale(0.96);
+  transform: translate3d(0, 64px, 0) scale(0.95);
 }
 .karam-fx--horizon .karam-fx-img {
-  transform: scale(1.05) translate3d(0, 2%, 0);
+  transform: scale(1.06) translate3d(0, 2.5%, 0);
 }
 
 .karam-fx--prism-left {
-  transform: translate3d(-48px, 12px, 0) scale(0.955);
+  transform: translate3d(-64px, 16px, 0) scale(0.95);
 }
 .karam-fx--prism-left .karam-fx-img {
   transform: scale(1.06) translate3d(-2.5%, 0, 0);
 }
 
 .karam-fx--prism-right {
-  transform: translate3d(48px, 12px, 0) scale(0.955);
+  transform: translate3d(64px, 16px, 0) scale(0.95);
 }
 .karam-fx--prism-right .karam-fx-img {
   transform: scale(1.06) translate3d(2.5%, 0, 0);
 }
 
 .karam-fx--tilt {
-  transform: translate3d(0, 32px, 0) scale(0.955);
+  transform: translate3d(0, 48px, 0) scale(0.95);
 }
 .karam-fx--tilt .karam-fx-img {
-  transform: scale(1.05);
+  transform: scale(1.06);
 }
 
 .karam-fx--curtain {
-  transform: translate3d(-28px, 26px, 0) scale(0.96);
+  transform: translate3d(-44px, 34px, 0) scale(0.955);
 }
 .karam-fx--curtain .karam-fx-img {
-  transform: scale(1.055);
+  transform: scale(1.06);
 }
 
 .karam-fx--orbit {
-  transform: translate3d(28px, 26px, 0) scale(0.96);
+  transform: translate3d(44px, 34px, 0) scale(0.955);
 }
 .karam-fx--orbit .karam-fx-img {
-  transform: scale(1.055);
+  transform: scale(1.06);
 }
 
 .karam-fx--slice {
-  transform: translate3d(-40px, 0, 0) scale(0.965);
+  transform: translate3d(-58px, 0, 0) scale(0.96);
 }
 .karam-fx--slice .karam-fx-img {
-  transform: scale(1.05) translate3d(-1.5%, 0, 0);
+  transform: scale(1.06) translate3d(-2%, 0, 0);
 }
 
 .karam-fx--glide-right {
-  transform: translate3d(40px, 0, 0) scale(0.965);
+  transform: translate3d(58px, 0, 0) scale(0.96);
 }
 .karam-fx--glide-right .karam-fx-img {
-  transform: scale(1.05) translate3d(1.5%, 0, 0);
+  transform: scale(1.06) translate3d(2%, 0, 0);
 }
 
 .karam-fx--iris {
-  transform: scale(1.05);
+  transform: scale(1.06);
 }
 .karam-fx--iris .karam-fx-img {
-  transform: scale(1.07);
+  transform: scale(1.08);
 }
 
 .karam-fx--flip-left {
-  transform: translate3d(-28px, 16px, 0) scale(0.955);
+  transform: translate3d(-42px, 24px, 0) scale(0.95);
 }
 .karam-fx--flip-left .karam-fx-img {
-  transform: scale(1.045);
+  transform: scale(1.05);
 }
 
 .karam-fx--flip-right {
-  transform: translate3d(38px, 18px, 0) scale(0.95);
+  transform: translate3d(48px, 24px, 0) scale(0.95);
 }
 .karam-fx--flip-right .karam-fx-img {
   transform: scale(1.05);
 }
 
 .karam-fx--drop {
-  transform: translate3d(0, -48px, 0) scale(0.95);
+  transform: translate3d(0, -54px, 0) scale(0.95);
 }
 .karam-fx--drop .karam-fx-img {
-  transform: scale(1.06) translate3d(0, -2%, 0);
+  transform: scale(1.06) translate3d(0, -2.5%, 0);
 }
 
 .karam-fx--drop-left {
-  transform: translate3d(-44px, -30px, 0) scale(0.95);
+  transform: translate3d(-52px, -36px, 0) scale(0.95);
 }
 .karam-fx--drop-left .karam-fx-img {
   transform: scale(1.06) translate3d(-2%, -1.5%, 0);
 }
 
 .karam-fx--drop-right {
-  transform: translate3d(44px, -30px, 0) scale(0.95);
+  transform: translate3d(52px, -36px, 0) scale(0.95);
 }
 .karam-fx--drop-right .karam-fx-img {
   transform: scale(1.06) translate3d(2%, -1.5%, 0);
@@ -650,7 +650,7 @@ a,
   transform: scale(1) translate3d(0, 0, 0) rotate(0deg);
 }
 .karam-fx--visible::after {
-  animation: karamOpticalSweep 0.68s cubic-bezier(0.16, 1, 0.3, 1) 60ms 1 both;
+  animation: karamOpticalSweep 0.72s cubic-bezier(0.16, 1, 0.3, 1) 80ms 1 both;
 }
 
 /* Smooth GPU entrance animations for Cookie Consent Banner & Lightbox/Policy Modals */
@@ -1087,14 +1087,14 @@ a,
 .cinematic-frame {
   border-radius: 22px;
   overflow: hidden;
-  contain: layout paint;
+  contain: layout style;
   background-color: rgba(var(--karam-glass-r), var(--karam-glass-g), var(--karam-glass-b), 0.28);
   border: 1.5px solid rgba(251, 240, 196, 0.44);
   box-shadow:
     0 22px 52px rgba(0, 0, 0, 0.52),
     inset 0 0 0 1px rgba(251, 240, 196, 0.24);
   transition:
-    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1102,18 +1102,18 @@ a,
 @media (max-width: 767px) {
   .karam-hours-bar,
   .karam-liquid-glass {
-    backdrop-filter: blur(11px) saturate(140%);
-    -webkit-backdrop-filter: blur(11px) saturate(140%);
+    backdrop-filter: blur(10px) saturate(135%);
+    -webkit-backdrop-filter: blur(10px) saturate(135%);
   }
 
   .karam-card-glass {
-    backdrop-filter: blur(10px) saturate(138%);
-    -webkit-backdrop-filter: blur(10px) saturate(138%);
+    backdrop-filter: blur(8px) saturate(130%);
+    -webkit-backdrop-filter: blur(8px) saturate(130%);
   }
 
   .karam-liquid-pill {
-    backdrop-filter: blur(10px) saturate(138%);
-    -webkit-backdrop-filter: blur(10px) saturate(138%);
+    backdrop-filter: blur(8px) saturate(130%);
+    -webkit-backdrop-filter: blur(8px) saturate(130%);
     background-color: rgba(var(--karam-glass-r), var(--karam-glass-g), var(--karam-glass-b), 0.34);
   }
 }
@@ -1134,23 +1134,6 @@ a,
 /* Studio food-photography clarity enhancement for menu dish photos (zero file bloat) */
 .karam-menu-vivid {
   filter: brightness(1.07) contrast(1.11) saturate(1.22);
-}
-
-.karam-menu-vivid--soft {
-  filter: brightness(1.03) contrast(1.09) saturate(1.18);
-}
-
-.karam-menu-vivid--deep {
-  filter: brightness(1.19) contrast(1.13) saturate(1.22);
-}
-
-.karam-menu-vivid--ultra {
-  filter: brightness(1.28) contrast(1.15) saturate(1.2);
-}
-
-/* Pre-mastered studio photos (subtle optical polish without double-boosting) */
-.karam-menu-vivid--mastered {
-  filter: brightness(1.015) contrast(1.035) saturate(1.04);
 }
 
 /* Lightweight expandable language selector inside the mobile fullscreen menu */

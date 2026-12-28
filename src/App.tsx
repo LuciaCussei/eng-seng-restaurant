@@ -14,7 +14,6 @@ import { BackgroundSyncProvider } from "./context/BackgroundSyncContext";
 import { BookingProvider } from "./context/BookingContext";
 import { I18nProvider } from "./i18n/I18nContext";
 import { Home } from "./pages/Home";
-import { preloadImage } from "./utils/imagePreloader";
 import {
   loadAboutPage,
   loadBookingPage,
@@ -130,52 +129,6 @@ export default function App() {
     const onQuotaExceeded = () => setMapsQuotaExceeded(true);
     window.addEventListener("gmp-quota-exceeded", onQuotaExceeded);
     return () => window.removeEventListener("gmp-quota-exceeded", onQuotaExceeded);
-  }, []);
-
-  useEffect(() => {
-    const conn = (
-      navigator as Navigator & {
-        connection?: { saveData?: boolean; effectiveType?: string };
-      }
-    ).connection;
-    if (conn?.saveData || conn?.effectiveType === "2g" || conn?.effectiveType === "slow-2g") {
-      return;
-    }
-
-    const win = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    let idleId: number | undefined;
-    let timer: number | undefined;
-
-    const scheduleWarm = () => {
-      timer = window.setTimeout(() => {
-        if (document.visibilityState !== "visible") return;
-        const warm = () => {
-          prefetchAllRoutes();
-          preloadImage("/assets/optimized/brand/eng-seng-about-facade.webp");
-          preloadImage("/assets/optimized/brand/eng-seng-about-interior.webp");
-        };
-        if (win.requestIdleCallback) {
-          idleId = win.requestIdleCallback(warm, { timeout: 1500 });
-        } else {
-          warm();
-        }
-      }, 500);
-    };
-
-    if (document.readyState === "complete") {
-      scheduleWarm();
-    } else {
-      window.addEventListener("load", scheduleWarm, { once: true });
-    }
-
-    return () => {
-      window.removeEventListener("load", scheduleWarm);
-      if (timer !== undefined) window.clearTimeout(timer);
-      if (idleId !== undefined) win.cancelIdleCallback?.(idleId);
-    };
   }, []);
 
   const handleOpenMenu = useCallback(() => {

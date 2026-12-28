@@ -24,9 +24,6 @@ export function CinematicBackground({ mode = "page" }: CinematicBackgroundProps)
     return { active: start, prev: start };
   });
 
-  // Mount remaining 3 slide <img> nodes immediately after initial frame so Hero LCP stays first
-  const [allLayersMounted, setAllLayersMounted] = useState<boolean>(() => mode === "page");
-
   const imgRefs = useRef<Array<HTMLImageElement | null>>([]);
   const activeRef = useRef(slideState.active);
 
@@ -35,60 +32,20 @@ export function CinematicBackground({ mode = "page" }: CinematicBackgroundProps)
     persistedSlideIndex = slideState.active;
   }, [slideState.active]);
 
-  useEffect(() => {
-    if (allLayersMounted) return;
-    const timer = window.setTimeout(() => {
-      setAllLayersMounted(true);
-    }, 220);
-    return () => window.clearTimeout(timer);
-  }, [allLayersMounted]);
-
-  // Decode all mounted background images upfront so every 10-second crossfade is instant and never stalls
-  useEffect(() => {
-    if (!allLayersMounted) return;
-    let cancelled = false;
-    const warmDecode = async () => {
-      for (let i = 0; i < totalSlides; i++) {
-        if (cancelled) return;
-        const img = imgRefs.current[i];
-        if (!img) continue;
-        if (img.complete && img.naturalWidth > 0 && typeof img.decode === "function") {
-          try {
-            await img.decode();
-          } catch {
-            // Safe ignore if browser aborts decode on unmount
-          }
-        }
-      }
-    };
-    const timer = window.setTimeout(() => {
-      void warmDecode();
-    }, 150);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-    };
-  }, [allLayersMounted, totalSlides]);
-
-  // Clean, drift-free 10-second loop over all 4 persistent GPU opacity layers
+  // Clean 10-second slideshow loading only the next upcoming slide on demand
   useEffect(() => {
     if (typeof window === "undefined" || totalSlides <= 1) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let cancelled = false;
     let timerId: number | null = null;
+    let settleTimerId: number | null = null;
 
     const ensureSlideReady = (index: number): Promise<boolean> => {
       const slide = BACKGROUND_SLIDESHOW_SLIDES[index];
       if (!slide) return Promise.resolve(false);
       const existing = imgRefs.current[index];
       if (existing && existing.complete && existing.naturalWidth > 0) {
-        if (typeof existing.decode === "function") {
-          return existing
-            .decode()
-            .then(() => true)
-            .catch(() => true);
-        }
         return Promise.resolve(true);
       }
 
@@ -126,6 +83,12 @@ export function CinematicBackground({ mode = "page" }: CinematicBackgroundProps)
         if (cancelled) return;
         if (ok) {
           setSlideState({ active: next, prev: current });
+          if (settleTimerId !== null) window.clearTimeout(settleTimerId);
+          settleTimerId = window.setTimeout(() => {
+            if (!cancelled) {
+              setSlideState((s) => (s.active === next ? { active: next, prev: next } : s));
+            }
+          }, SLIDESHOW_CROSSFADE_MS + 100);
         }
         scheduleTick(SLIDESHOW_HOLD_MS);
       }, delayMs);
@@ -149,11 +112,30 @@ export function CinematicBackground({ mode = "page" }: CinematicBackgroundProps)
       cancelled = true;
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       if (timerId !== null) window.clearTimeout(timerId);
+      if (settleTimerId !== null) window.clearTimeout(settleTimerId);
     };
   }, [totalSlides]);
 
+  const [fadeReady, setFadeReady] = useState(false);
   const { active, prev } = slideState;
   const isCrossfading = active !== prev;
+
+  useEffect(() => {
+    if (!isCrossfading) {
+      setFadeReady(false);
+      return;
+    }
+    let raf2: number | null = null;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        setFadeReady(true);
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      if (raf2 !== null) window.cancelAnimationFrame(raf2);
+    };
+  }, [isCrossfading, active]);
 
   return (
     <div
@@ -167,13 +149,12 @@ export function CinematicBackground({ mode = "page" }: CinematicBackgroundProps)
       <div className="karam-cinema-bg__stage">
         <div className="karam-cinema-bg__motion">
           {BACKGROUND_SLIDESHOW_SLIDES.map((slide, index) => {
-            if (!allLayersMounted && index !== active) {
-              return null;
-            }
             const isActive = index === active;
             const isPrev = isCrossfading && index === prev;
-            const opacity = isActive || isPrev ? 1 : 0;
-            const zIndex = isActive ? 2 : isPrev ? 1 : 0;
+            if (!isActive && !isPrev) {
+              return null;
+            }
+            const zIndex = isPrev ? 2 : 1;
 
             return (
               <img
@@ -183,9 +164,9 @@ export function CinematicBackground({ mode = "page" }: CinematicBackgroundProps)
                 }}
                 src={slide.src}
                 alt=""
-                loading="eager"
+                loading={mode === "section" ? "lazy" : "eager"}
                 decoding="async"
-                fetchPriority={mode === "page" && index === active ? "high" : "low"}
+                fetchPriority={mode === "page" && isActive ? "high" : "low"}
                 onError={(e) => {
                   const img = e.currentTarget;
                   if (!img.dataset.retried) {
@@ -195,9 +176,9 @@ export function CinematicBackground({ mode = "page" }: CinematicBackgroundProps)
                 }}
                 style={{
                   objectPosition: slide.position,
-                  opacity,
+                  opacity: isPrev && fadeReady ? 0 : 1,
                   zIndex,
-                  transition: isActive && isCrossfading
+                  transition: isPrev
                     ? `opacity ${SLIDESHOW_CROSSFADE_MS}ms cubic-bezier(0.4, 0, 0.2, 1)`
                     : "none",
                 }}

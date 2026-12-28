@@ -26,8 +26,6 @@ import {
 } from "../data/restaurant";
 import { useI18n } from "../i18n/I18nContext";
 import { getLocalizedDish } from "../i18n/menuArabic";
-import { getMenuImageSources } from "../utils/imagePaths";
-import { getMenuPhotoClarityClass } from "../utils/menuPhotoClarity";
 
 interface BookingPageProps {
   menuOpen: boolean;
@@ -441,7 +439,6 @@ export function BookingPage({
                   {selectedDishes.map((dish) => {
                     const localized = getLocalizedDish(dish, code);
                     const hasPhoto = Boolean(dish.image) && !dish.isPhotoPending;
-                    const imgSources = getMenuImageSources(dish.image, "44px");
                     return (
                       <li
                         key={dish.id}
@@ -450,14 +447,13 @@ export function BookingPage({
                         {hasPhoto ? (
                           <div className="h-11 w-11 shrink-0 overflow-hidden rounded-lg">
                             <SafeImage
-                              src={imgSources.src ?? dish.image}
-                              webpSrcSet={imgSources.webpSrcSet}
-                              sizes={imgSources.sizes}
+                              src={dish.image}
+                              sizes="44px"
                               fallbackSrc={dish.image}
                               width={44}
                               height={44}
                               alt={localized.name}
-                              className={`h-full w-full object-cover ${getMenuPhotoClarityClass(dish.id)}`}
+                              className="karam-menu-vivid h-full w-full object-cover"
                             />
                           </div>
                         ) : (

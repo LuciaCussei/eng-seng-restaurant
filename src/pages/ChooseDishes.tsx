@@ -8,9 +8,7 @@ import { useBooking } from "../context/BookingContext";
 import { MENU_CATEGORIES, MENU_ITEMS, type MenuDishItem } from "../data/dishes";
 import { useI18n } from "../i18n/I18nContext";
 import { getCategoryLabel, getLocalizedDish } from "../i18n/menuArabic";
-import { getMenuImageSources } from "../utils/imagePaths";
 import { preloadResponsiveImage } from "../utils/imagePreloader";
-import { getMenuPhotoClarityClass } from "../utils/menuPhotoClarity";
 
 interface ChooseDishesPageProps {
   menuOpen: boolean;
@@ -53,18 +51,13 @@ const SelectableDishCard = memo(function SelectableDishCard({
   const { code } = useI18n();
   const localized = getLocalizedDish(dish, code);
   const hasPhoto = Boolean(dish.image) && !dish.isPhotoPending;
-  const imgSources = getMenuImageSources(
-    dish.image,
-    "(max-width: 639px) 44vw, (max-width: 767px) 30vw, 240px",
-  );
   const { ref, isVisible } = useRevealInView<HTMLButtonElement>({
-    immediate: fxIndex < 6,
-    threshold: 0.01,
-    rootMargin: "0px 0px 420px 0px",
+    immediate: fxIndex < 4,
+    threshold: 0.04,
+    rootMargin: "0px 0px -24px 0px",
   });
   const fxClass = CHOOSE_FX[fxIndex % CHOOSE_FX.length];
 
-  // Lookahead preloader so upcoming dish thumbnails decode before entering view
   useEffect(() => {
     if (!hasPhoto || fxIndex < 4) return;
     const node = ref.current;
@@ -74,16 +67,16 @@ const SelectableDishCard = memo(function SelectableDishCard({
         if (entries.some((e) => e.isIntersecting)) {
           observer.disconnect();
           void preloadResponsiveImage({
-            webpMobile: imgSources.webpMobile,
-            webpDesktop: imgSources.src,
+            webpMobile: dish.image,
+            webpDesktop: dish.image,
           });
         }
       },
-      { rootMargin: "0px 0px 2200px 0px", threshold: 0.01 },
+      { rootMargin: "0px 0px 500px 0px", threshold: 0.01 },
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [hasPhoto, fxIndex, imgSources.webpMobile, imgSources.src, ref]);
+  }, [hasPhoto, fxIndex, dish.image, ref]);
 
   return (
     <button
@@ -91,10 +84,8 @@ const SelectableDishCard = memo(function SelectableDishCard({
       type="button"
       onClick={() => onToggleDish(dish.id)}
       aria-pressed={selected}
-      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[22px] text-start transition-[transform,border-color,background-color,box-shadow] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fbf0c4] active:scale-[0.97] ${
-        fxIndex < 4 ? "karam-card-visible " : "karam-menu-card "
-      }${
-        fxIndex >= 4 && isVisible ? "karam-card-visible " : ""
+      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[22px] text-start transition-[transform,border-color,background-color,box-shadow] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fbf0c4] active:scale-[0.97] karam-menu-card ${
+        isVisible ? "karam-card-visible " : ""
       }${
         selected
           ? "karam-card-glass karam-liquid-glass--selected"
@@ -122,17 +113,16 @@ const SelectableDishCard = memo(function SelectableDishCard({
             } relative aspect-square w-full overflow-hidden rounded-[14px] karam-adaptive-slot`}
           >
             <SafeImage
-              src={imgSources.src ?? dish.image}
-              webpSrcSet={imgSources.webpSrcSet}
-              sizes={imgSources.sizes}
+              src={dish.image}
+              sizes="(max-width: 639px) 44vw, (max-width: 767px) 30vw, 240px"
               fallbackSrc={dish.image}
               width={480}
               height={480}
               alt={localized.name}
-              loading={fxIndex < 10 ? "eager" : "lazy"}
+              loading={fxIndex < 6 ? "eager" : "lazy"}
               fetchPriority={fxIndex < 2 ? "high" : "auto"}
               decoding="async"
-              className={`karam-fx-img ${getMenuPhotoClarityClass(dish.id)} block h-full w-full object-cover object-center`}
+              className="karam-fx-img karam-menu-vivid block h-full w-full object-cover object-center"
             />
           </div>
         ) : (
@@ -234,22 +224,6 @@ export function ChooseDishesPage({
     observer.observe(node);
     return () => observer.disconnect();
   }, [hasMoreSections, allSections.length, visibleCount]);
-
-  // Warm the first 6 visible dish thumbnails immediately on mount or filter change
-  useEffect(() => {
-    const firstWithPhotos = allSections
-      .flatMap((s) => s.items)
-      .filter((i) => i.image && !i.isPhotoPending)
-      .slice(0, 6);
-    for (let idx = 0; idx < firstWithPhotos.length; idx++) {
-      const target = getMenuImageSources(firstWithPhotos[idx].image);
-      void preloadResponsiveImage({
-        webpMobile: target.webpMobile,
-        webpDesktop: target.src,
-        high: idx < 2,
-      });
-    }
-  }, [allSections]);
 
   const totalCount = selectedDishIds.length;
 

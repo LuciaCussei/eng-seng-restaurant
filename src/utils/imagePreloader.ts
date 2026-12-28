@@ -3,7 +3,7 @@
  * connections while warming upcoming photos ahead of scroll and navigation.
  */
 
-const MAX_CONCURRENT_PRELOADS = 4;
+const MAX_CONCURRENT_PRELOADS = 2;
 const preloadedUrls = new Set<string>();
 const queue: Array<{ url: string; high: boolean }> = [];
 let activeCount = 0;

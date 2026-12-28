@@ -341,32 +341,30 @@ const RevealSlide = memo(function RevealSlide({ dish, index, onOpen }: RevealSli
   const { code, t } = useI18n();
   const localizedAlt = getFeaturedDishAlt(dish.id, index, code);
   const { ref, isVisible } = useRevealInView<HTMLElement>({
-    immediate: index < 2,
-    threshold: 0.01,
-    rootMargin: "0px 0px 420px 0px",
+    immediate: false,
+    threshold: 0.04,
+    rootMargin: "0px 0px -36px 0px",
   });
 
-  // Preload the next 3 cards ahead of scroll so every photo opens immediately
+  // Gently warm only the very next card right ahead of viewport so images open fast without saturating bandwidth
   useEffect(() => {
+    const nextDish = CINEMATIC_DISHES[index + 1];
+    if (!nextDish) return;
     const node = ref.current;
     if (!node || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
           observer.disconnect();
-          for (const offset of [1, 2, 3]) {
-            const target = CINEMATIC_DISHES[index + offset];
-            if (!target) continue;
-            void preloadResponsiveImage({
-              webpMobile: target.mobileImage,
-              webpDesktop: target.image,
-              mobileBreakpointW: 767,
-              high: false,
-            });
-          }
+          void preloadResponsiveImage({
+            webpMobile: nextDish.mobileImage,
+            webpDesktop: nextDish.image,
+            mobileBreakpointW: 767,
+            high: false,
+          });
         }
       },
-      { rootMargin: "0px 0px 1600px 0px", threshold: 0.01 },
+      { rootMargin: "0px 0px 360px 0px", threshold: 0.01 },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -403,9 +401,9 @@ const RevealSlide = memo(function RevealSlide({ dish, index, onOpen }: RevealSli
               width={dish.width}
               height={dish.height}
               alt={localizedAlt}
-              loading={index < 4 ? "eager" : "lazy"}
+              loading={index < 2 ? "eager" : "lazy"}
               decoding="async"
-              fetchPriority={index < 2 ? "high" : "auto"}
+              fetchPriority={index === 0 ? "high" : "auto"}
               className={imgClass}
             />
           </ParallaxFrame>
@@ -428,11 +426,10 @@ export function FeaturedDishes() {
     [code],
   );
 
-  // Warm the first 4 dishes immediately after hero paints, then gently warm remaining dishes
+  // Warm only the first 2 featured dishes gently after Hero paints
   useEffect(() => {
-    let restTimer: number | undefined;
     const timer = window.setTimeout(() => {
-      for (const dish of CINEMATIC_DISHES.slice(0, 4)) {
+      for (const dish of CINEMATIC_DISHES.slice(0, 2)) {
         void preloadResponsiveImage({
           webpMobile: dish.mobileImage,
           webpDesktop: dish.image,
@@ -440,21 +437,8 @@ export function FeaturedDishes() {
           high: false,
         });
       }
-      restTimer = window.setTimeout(() => {
-        for (const dish of CINEMATIC_DISHES.slice(4)) {
-          void preloadResponsiveImage({
-            webpMobile: dish.mobileImage,
-            webpDesktop: dish.image,
-            mobileBreakpointW: 767,
-            high: false,
-          });
-        }
-      }, 900);
-    }, 150);
-    return () => {
-      window.clearTimeout(timer);
-      if (restTimer !== undefined) window.clearTimeout(restTimer);
-    };
+    }, 350);
+    return () => window.clearTimeout(timer);
   }, []);
 
   return (

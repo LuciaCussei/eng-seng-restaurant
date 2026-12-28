@@ -3,12 +3,7 @@ import type { ReactNode } from "react";
 export interface SyncSlide {
   id: string;
   src: string;
-  desktopAvifSrc?: string;
   mobileSrc?: string;
-  mobileAvifSrc?: string;
-  avifSrcSet?: string;
-  srcSet?: string;
-  sizes?: string;
   position: string;
 }
 
