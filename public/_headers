@@ -1,0 +1,39 @@
+# Global security and performance headers
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self)
+  X-DNS-Prefetch-Control: on
+
+# Always revalidate HTML, Service Worker, and Web App Manifest so deployments go live immediately
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+/workbox-*.js
+  Cache-Control: public, max-age=0, must-revalidate
+/manifest.webmanifest
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Long-term immutable cache strictly for Vite content-hashed JS and CSS bundles
+/assets/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fast 30-day edge/browser cache with background revalidation for unversioned optimized images
+/assets/optimized/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+# Root PWA icons
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/pwa-192x192.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/pwa-512x512.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/pwa-maskable-512x512.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

@@ -1,0 +1,8 @@
+{
+  "name": "Eng Seng Restaurant",
+  "description": "Eng Seng Restaurant (永成餐室) in Tampines, Singapore — seafood restaurant menu, location, and WhatsApp reservations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

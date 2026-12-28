@@ -1,0 +1,1218 @@
+@import "tailwindcss";
+
+:root {
+  --forest-green: #003c2c;
+  --deep-green: #002b20;
+  --emerald-green: #005b3c;
+  --gold: #e7c673;
+  --gold-light: #fbf0c4;
+  --gold-rich: #c99d4a;
+  --gold-deep: #8f651b;
+  --gold-text: #f3dc93;
+  --gold-text-bright: #fcf0c6;
+  --gold-text-soft: #e0bf6c;
+  --white: #fcf0c6;
+  --dark-text: #1a1204;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-duration: 950ms;
+  --karam-glass-r: 18;
+  --karam-glass-g: 28;
+  --karam-glass-b: 32;
+  --karam-glass-rgb: 18, 28, 32;
+  --karam-glass-veil: 0.42;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 114%;
+}
+
+@media (min-width: 640px) {
+  html {
+    font-size: 116%;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--deep-green);
+  color: var(--gold-text);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+
+/* Instant tap response on mobile across all interactive controls */
+button,
+a,
+[role="button"],
+[role="tab"],
+[role="option"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-script {
+  font-family: "Great Vibes", Georgia, cursive;
+}
+
+.font-display-serif {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.font-body-serif {
+  font-family: "Libre Baskerville", Georgia, serif;
+}
+
+.font-ui {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+/* Main content shell containing both the scroll-synced background and page sections */
+.karam-scroll-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+  background-color: #001a13;
+}
+
+/* Double-buffered cinematic crossfade background (2 GPU layers total) */
+.karam-cinema-bg {
+  pointer-events: none;
+  user-select: none;
+  background-color: #001a13;
+}
+
+.karam-cinema-bg--page {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  contain: strict;
+}
+
+/* Flush section-locked backdrop starting at exact 0px bottom edge of the Hero */
+.karam-cinema-bg--section {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+}
+
+.karam-cinema-bg__stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background-color: #001a13;
+}
+
+.karam-cinema-bg--page .karam-cinema-bg__stage {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.karam-cinema-bg__motion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.karam-cinema-bg__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: transparent;
+}
+
+.karam-cinema-bg__veil--section {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 22, 16, 0.44) 0%,
+    rgba(0, 22, 16, 0.10) 7%,
+    transparent 15%
+  );
+}
+
+.karam-cinema-bg__layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.karam-menu-card {
+  contain: layout style;
+}
+
+/* Instant soft blurred dish preview (replaces empty green rectangles on slow connections) */
+.karam-img-lqip {
+  background-color: rgba(var(--karam-glass-r), var(--karam-glass-g), var(--karam-glass-b), 0.24);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Subtle adaptive-gold shimmer fallback when no LQIP preview is supplied */
+@keyframes karamImgShimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+.karam-img-shimmer {
+  background-color: rgba(var(--karam-glass-r), var(--karam-glass-g), var(--karam-glass-b), 0.22);
+  background-image: linear-gradient(
+    110deg,
+    rgba(10, 12, 16, 0.28) 24%,
+    rgba(255, 248, 228, 0.14) 44%,
+    rgba(231, 198, 115, 0.20) 50%,
+    rgba(255, 248, 228, 0.14) 56%,
+    rgba(10, 12, 16, 0.28) 76%
+  );
+  background-size: 220% 100%;
+  animation: karamImgShimmer 1.35s ease-in-out infinite;
+}
+
+@keyframes karamImgFadeIn {
+  from {
+    opacity: 0.88;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.karam-img-loaded {
+  animation: karamImgFadeIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Transparent page wrapper sitting cleanly above the synchronized cinematic background */
+.karam-page-bg {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: transparent;
+}
+
+/* Champagne-gold calligraphic script lockup with subtle luminous shimmer for Hero title */
+@keyframes karamChampagneShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.karam-hero-champagne-gold {
+  font-family: "Great Vibes", Georgia, cursive;
+  font-weight: 400;
+  font-style: normal;
+  background-image: linear-gradient(
+    120deg,
+    #fbf0c4 0%,
+    #e7c673 22%,
+    #fff8db 42%,
+    #c99d4a 64%,
+    #f7e4a8 82%,
+    #fbf0c4 100%
+  );
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 14px rgba(0, 0, 0, 0.78));
+  animation: karamChampagneShimmer 6.5s ease-in-out infinite;
+}
+
+/* Initial Hero Entrance Choreography (pure GPU transform + opacity, zero blur jitter) */
+@keyframes karamHeroMediaSettle {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes karamHeroHeaderEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes karamHeroTextRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes karamHeroLineGrow {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes karamHeroEmblemBloom {
+  from {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes karamHeroCtaEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes karamMenuItemEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes karamDropdownEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.karam-hero-media-settle {
+  animation: karamHeroMediaSettle 0.85s var(--motion-ease) both;
+}
+
+.karam-hero-header-enter {
+  animation: karamHeroHeaderEnter 0.42s var(--motion-ease) 0s both;
+}
+
+.karam-hero-line-1 {
+  animation: karamHeroTextRise 0.48s var(--motion-ease) 0.04s both;
+}
+
+.karam-hero-line-2 {
+  animation: karamHeroTextRise 0.48s var(--motion-ease) 0.1s both;
+}
+
+.karam-hero-divider-left {
+  transform-origin: right center;
+  animation: karamHeroLineGrow 0.4s var(--motion-ease) 0.16s both;
+}
+
+.karam-hero-divider-right {
+  transform-origin: left center;
+  animation: karamHeroLineGrow 0.4s var(--motion-ease) 0.16s both;
+}
+
+.karam-hero-emblem-enter {
+  animation: karamHeroEmblemBloom 0.42s var(--motion-ease) 0.12s both;
+}
+
+.karam-hero-cta-enter {
+  animation: karamHeroCtaEnter 0.44s var(--motion-ease) 0.2s both;
+}
+
+.karam-menu-item-enter {
+  animation: karamMenuItemEnter 0.38s var(--motion-ease) both;
+}
+
+.karam-dropdown-enter {
+  transform-origin: top right;
+  animation: karamDropdownEnter 0.2s var(--motion-ease) both;
+}
+
+/* Kinetic masked typography reveal (compositor-only, modern & silky) */
+.karam-text-mask {
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.karam-text-unit {
+  opacity: 0;
+  transform: translate3d(0, 0.92em, 0);
+  transition:
+    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.42s ease-out;
+}
+
+.karam-text-mask--visible .karam-text-unit {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Silky staggered card/section reveal (GPU transform + opacity only) */
+.karam-stagger-reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.978);
+  transition:
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.karam-stagger-reveal--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Noticeable GPU typography entrance driven by parent reveal class (zero extra observers) */
+.karam-typo-rise,
+.karam-typo-fade {
+  opacity: 0;
+  transition:
+    opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.karam-typo-rise {
+  transform: translate3d(0, 18px, 0);
+}
+
+.karam-typo-fade {
+  transform: translate3d(0, 14px, 0);
+}
+
+.karam-stagger-reveal--visible .karam-typo-rise,
+.karam-card-visible .karam-typo-rise,
+.karam-stagger-reveal--visible .karam-typo-fade,
+.karam-card-visible .karam-typo-fade {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.karam-stagger-reveal--visible .karam-typo-rise,
+.karam-card-visible .karam-typo-rise {
+  transition-delay: 65ms;
+}
+
+.karam-stagger-reveal--visible .karam-typo-fade,
+.karam-card-visible .karam-typo-fade {
+  transition-delay: 120ms;
+}
+
+/* Clean pass-through wrapper without forced GPU memory allocation */
+.karam-parallax-inner {
+  height: 100%;
+  width: 100%;
+}
+
+/* =====================================================================
+   12 Distinct Pure-GPU Modern Directional & 3D Image Reveal Animations
+   Transform + Opacity only + one-shot golden optical sheen sweep
+   ===================================================================== */
+@keyframes karamOpticalSweep {
+  0% {
+    transform: translate3d(-125%, 0, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(125%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.karam-fx {
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  backface-visibility: hidden;
+  transition:
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.karam-fx .karam-fx-img {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.karam-fx::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 28%,
+    rgba(251, 240, 196, 0.22) 50%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  transform: translate3d(-125%, 0, 0);
+  opacity: 0;
+}
+
+.karam-fx--aperture {
+  transform: translate3d(0, 36px, 0) scale(0.93);
+}
+.karam-fx--aperture .karam-fx-img {
+  transform: scale(1.08);
+}
+
+.karam-fx--horizon {
+  transform: translate3d(0, 52px, 0) scale(0.96);
+}
+.karam-fx--horizon .karam-fx-img {
+  transform: scale(1.05) translate3d(0, 2%, 0);
+}
+
+.karam-fx--prism-left {
+  transform: translate3d(-48px, 12px, 0) scale(0.955);
+}
+.karam-fx--prism-left .karam-fx-img {
+  transform: scale(1.06) translate3d(-2.5%, 0, 0);
+}
+
+.karam-fx--prism-right {
+  transform: translate3d(48px, 12px, 0) scale(0.955);
+}
+.karam-fx--prism-right .karam-fx-img {
+  transform: scale(1.06) translate3d(2.5%, 0, 0);
+}
+
+.karam-fx--tilt {
+  transform: translate3d(0, 32px, 0) scale(0.955);
+}
+.karam-fx--tilt .karam-fx-img {
+  transform: scale(1.05);
+}
+
+.karam-fx--curtain {
+  transform: translate3d(-28px, 26px, 0) scale(0.96);
+}
+.karam-fx--curtain .karam-fx-img {
+  transform: scale(1.055);
+}
+
+.karam-fx--orbit {
+  transform: translate3d(28px, 26px, 0) scale(0.96);
+}
+.karam-fx--orbit .karam-fx-img {
+  transform: scale(1.055);
+}
+
+.karam-fx--slice {
+  transform: translate3d(-40px, 0, 0) scale(0.965);
+}
+.karam-fx--slice .karam-fx-img {
+  transform: scale(1.05) translate3d(-1.5%, 0, 0);
+}
+
+.karam-fx--glide-right {
+  transform: translate3d(40px, 0, 0) scale(0.965);
+}
+.karam-fx--glide-right .karam-fx-img {
+  transform: scale(1.05) translate3d(1.5%, 0, 0);
+}
+
+.karam-fx--iris {
+  transform: scale(1.05);
+}
+.karam-fx--iris .karam-fx-img {
+  transform: scale(1.07);
+}
+
+.karam-fx--flip-left {
+  transform: translate3d(-28px, 16px, 0) scale(0.955);
+}
+.karam-fx--flip-left .karam-fx-img {
+  transform: scale(1.045);
+}
+
+.karam-fx--flip-right {
+  transform: translate3d(38px, 18px, 0) scale(0.95);
+}
+.karam-fx--flip-right .karam-fx-img {
+  transform: scale(1.05);
+}
+
+.karam-fx--drop {
+  transform: translate3d(0, -48px, 0) scale(0.95);
+}
+.karam-fx--drop .karam-fx-img {
+  transform: scale(1.06) translate3d(0, -2%, 0);
+}
+
+.karam-fx--drop-left {
+  transform: translate3d(-44px, -30px, 0) scale(0.95);
+}
+.karam-fx--drop-left .karam-fx-img {
+  transform: scale(1.06) translate3d(-2%, -1.5%, 0);
+}
+
+.karam-fx--drop-right {
+  transform: translate3d(44px, -30px, 0) scale(0.95);
+}
+.karam-fx--drop-right .karam-fx-img {
+  transform: scale(1.06) translate3d(2%, -1.5%, 0);
+}
+
+.karam-fx--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.karam-fx--tilt.karam-fx--visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.karam-fx--flip-left.karam-fx--visible,
+.karam-fx--flip-right.karam-fx--visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.karam-fx--slice.karam-fx--visible,
+.karam-fx--glide-right.karam-fx--visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.karam-fx--curtain.karam-fx--visible,
+.karam-fx--orbit.karam-fx--visible {
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+}
+.karam-fx--iris.karam-fx--visible {
+  transform: scale(1);
+}
+.karam-fx--drop.karam-fx--visible,
+.karam-fx--drop-left.karam-fx--visible,
+.karam-fx--drop-right.karam-fx--visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.karam-fx--visible .karam-fx-img {
+  transform: scale(1) translate3d(0, 0, 0) rotate(0deg);
+}
+.karam-fx--visible::after {
+  animation: karamOpticalSweep 0.68s cubic-bezier(0.16, 1, 0.3, 1) 60ms 1 both;
+}
+
+/* Smooth GPU entrance animations for Cookie Consent Banner & Lightbox/Policy Modals */
+@keyframes karamBannerRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes karamLightboxEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.karam-banner-rise {
+  animation: karamBannerRise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.karam-lightbox-enter {
+  animation: karamLightboxEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle futuristic zoom on desktop hover only (zero mobile overhead) */
+@media (hover: hover) and (pointer: fine) {
+  .karam-fx--visible:hover .karam-fx-img {
+    transform: scale(1.04);
+  }
+}
+
+/* Specular light sweep animation mimicking sunlight across a polished gold bar */
+@keyframes karamGoldBarSheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  42% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+/* Luxurious shining gold-bar button finish */
+.karam-gold-btn {
+  overflow: hidden;
+  background: linear-gradient(
+    155deg,
+    #fff6d3 0%,
+    #f2d27b 18%,
+    #cfa041 42%,
+    #fae7a4 58%,
+    #be8c2e 82%,
+    #eed07e 100%
+  );
+  color: var(--dark-text);
+  border: 1px solid rgba(255, 248, 212, 0.78);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.44),
+    0 0 18px rgba(231, 198, 115, 0.3),
+    inset 0 1.5px 1px rgba(255, 252, 235, 0.9),
+    inset 0 -2px 4px rgba(138, 92, 18, 0.55);
+  transition:
+    transform 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 120ms ease,
+    box-shadow 160ms var(--motion-ease);
+}
+
+.karam-gold-btn:not(.fixed):not(.absolute) {
+  position: relative;
+}
+
+.karam-gold-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 251, 224, 0.58) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: karamGoldBarSheen 4.8s ease-in-out infinite;
+}
+
+/* Disable continuous sheen loop on compact filter tabs and utility buttons */
+.karam-no-sheen::after {
+  animation: none !important;
+  content: none !important;
+}
+
+.karam-gold-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.48),
+    0 0 26px rgba(245, 216, 132, 0.48),
+    inset 0 1.5px 1.5px rgba(255, 253, 240, 0.95),
+    inset 0 -2px 4px rgba(138, 92, 18, 0.5);
+}
+
+.karam-gold-btn:active {
+  transform: translateY(0) scale(0.96);
+  filter: brightness(0.97);
+}
+
+/* Circular shining gold-bar button (WhatsApp & icon controls) */
+.karam-social-btn {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 24%, #fff8d8 0%, #f3d47d 28%, #d2a13e 68%, #9f6f1d 100%);
+  color: var(--dark-text);
+  border: 1.5px solid rgba(255, 247, 208, 0.85);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.45),
+    0 0 16px rgba(231, 198, 115, 0.36),
+    inset 0 1.5px 2px rgba(255, 253, 238, 0.92),
+    inset 0 -2px 4px rgba(126, 82, 14, 0.6);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), filter 120ms ease, box-shadow 140ms ease;
+}
+
+.karam-social-btn:not(.fixed):not(.absolute) {
+  position: relative;
+}
+
+.karam-social-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 252, 230, 0.62) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: karamGoldBarSheen 4.4s ease-in-out infinite;
+}
+
+.karam-social-btn:hover {
+  transform: scale(1.07);
+  filter: brightness(1.07);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.5),
+    0 0 22px rgba(246, 220, 142, 0.52),
+    inset 0 1.5px 2px rgba(255, 253, 242, 0.95),
+    inset 0 -2px 4px rgba(126, 82, 14, 0.55);
+}
+
+.karam-social-btn:active {
+  transform: scale(0.95);
+}
+
+/* Adaptive background-matched photo slot backing inside cards and frames */
+.karam-adaptive-slot {
+  background-color: rgba(var(--karam-glass-r), var(--karam-glass-g), var(--karam-glass-b), 0.26);
+}
+
+/* Opening hours bottom bar — crisp frosted smoked glass */
+.karam-hours-bar {
+  background-color: rgba(var(--karam-glass-r), var(--karam-glass-g), var(--karam-glass-b), 0.32);
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.05) 36%,
+    rgba(10, 12, 16, var(--karam-glass-veil, 0.42)) 100%
+  );
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-top-color: rgba(255, 255, 255, 0.58);
+  border-left-color: rgba(255, 255, 255, 0.44);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+  transition:
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+/* Adaptive Frosted Liquid Glass panels (Location, About, Booking, Modals, Bars) */
+.karam-liquid-glass {
+  background-color: rgba(var(--karam-glass-r), var(--karam-glass-g), var(--karam-glass-b), 0.32);
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.05) 34%,
+    rgba(10, 12, 16, var(--karam-glass-veil, 0.42)) 100%
+  );
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-top-color: rgba(255, 255, 255, 0.58);
+  border-left-color: rgba(255, 255, 255, 0.44);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 44px rgba(0, 0, 0, 0.36);
+  transition:
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.karam-liquid-glass:hover {
+  border-color: rgba(255, 255, 255, 0.48);
+  border-top-color: rgba(255, 255, 255, 0.66);
+}
+
+/* Frosted smoked glass for Menu & ChooseDishes cards */
+.karam-card-glass {
+  background-color: rgba(var(--karam-glass-r), var(--karam-glass-g), var(--karam-glass-b), 0.32);
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.05) 36%,
+    rgba(10, 12, 16, var(--karam-glass-veil, 0.42)) 100%
+  );
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-top-color: rgba(255, 255, 255, 0.56);
+  border-left-color: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+    0 18px 38px rgba(0, 0, 0, 0.34);
+  transition:
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.karam-card-glass:hover {
+  border-color: rgba(255, 255, 255, 0.50);
+  border-top-color: rgba(255, 255, 255, 0.68);
+}
+
+/* Smoked translucent inner cards/rows nested inside frosted glass panels */
+.karam-liquid-glass-inner {
+  background-color: rgba(10, 12, 16, 0.36);
+  background-image: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(8, 10, 14, 0.38) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-top-color: rgba(255, 255, 255, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.karam-liquid-input {
+  background-color: rgba(10, 12, 16, 0.34);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(6, 8, 12, 0.38) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-top-color: rgba(255, 255, 255, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.karam-liquid-input:focus,
+.karam-liquid-input:focus-within {
+  background-color: rgba(10, 12, 16, 0.46);
+  border-color: rgba(255, 250, 232, 0.76);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 0 3px rgba(251, 240, 196, 0.18);
+}
+
+.karam-liquid-pill {
+  background-color: rgba(var(--karam-glass-r), var(--karam-glass-g), var(--karam-glass-b), 0.32);
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(10, 12, 16, var(--karam-glass-veil, 0.42)) 100%
+  );
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-top-color: rgba(255, 255, 255, 0.54);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 8px 22px rgba(0, 0, 0, 0.26);
+  transition:
+    border-color 200ms ease,
+    transform 120ms ease;
+}
+
+.karam-liquid-pill:hover {
+  border-color: rgba(255, 255, 255, 0.64);
+}
+
+.karam-liquid-glass--selected {
+  background-color: rgba(var(--karam-glass-r), var(--karam-glass-g), var(--karam-glass-b), 0.36);
+  background-image: linear-gradient(
+    150deg,
+    rgba(251, 240, 196, 0.18) 0%,
+    rgba(8, 10, 14, 0.48) 100%
+  );
+  border-color: rgba(255, 248, 224, 0.78);
+  border-top-color: rgba(255, 252, 240, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    0 14px 30px rgba(0, 0, 0, 0.36),
+    0 0 0 1px rgba(245, 201, 40, 0.45);
+}
+
+/* Fullscreen Navigation Overlay (Reference 2) */
+.fullscreen-menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 9999;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: rgba(0, 26, 19, 0.34);
+  animation: karamOverlayFadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes karamOverlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Overlay & secondary navigation pill buttons — shining gold bar finish */
+.karam-nav-pill {
+  overflow: hidden;
+  background: linear-gradient(
+    155deg,
+    #fff5cf 0%,
+    #f1d179 18%,
+    #cfa041 42%,
+    #fae6a2 58%,
+    #be8c2e 82%,
+    #edd07c 100%
+  );
+  color: var(--dark-text);
+  border: 1.5px solid rgba(255, 247, 210, 0.82);
+  border-radius: 9999px;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(231, 198, 115, 0.26),
+    inset 0 1.5px 1px rgba(255, 252, 234, 0.9),
+    inset 0 -2px 4px rgba(138, 92, 18, 0.55);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), filter 120ms ease, box-shadow 140ms ease;
+}
+
+.karam-nav-pill:not(.fixed):not(.absolute) {
+  position: relative;
+}
+
+.karam-nav-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 44%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 252, 230, 0.54) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: karamGoldBarSheen 5.4s ease-in-out infinite;
+}
+
+.karam-nav-pill:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.52),
+    0 0 24px rgba(245, 216, 132, 0.44),
+    inset 0 1.5px 1.5px rgba(255, 253, 240, 0.95),
+    inset 0 -2px 4px rgba(138, 92, 18, 0.5);
+  transform: translateY(-1px);
+}
+
+.karam-nav-pill:active {
+  transform: translateY(0) scale(0.965);
+  filter: brightness(0.97);
+}
+
+/* Luxury champagne-gold metallic gradient typography for Eng Seng Restaurant logo */
+.karam-gold-text {
+  background: linear-gradient(135deg, #fbf0c4 0%, #e7c673 36%, #f7e4a8 58%, #c99d4a 90%, #f0d794 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
+}
+
+/* Horizontal gold ornamental line */
+.karam-gold-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #c99d4a 35%, #fbf0c4 100%);
+}
+
+.karam-gold-line-right {
+  height: 2px;
+  background: linear-gradient(90deg, #fbf0c4 0%, #c99d4a 65%, transparent 100%);
+}
+
+/* Cinematic vertical scroll-reveal gallery */
+.cinematic-gallery-root {
+  overflow-x: clip;
+}
+
+.cinematic-frame {
+  border-radius: 22px;
+  overflow: hidden;
+  contain: layout paint;
+  background-color: rgba(var(--karam-glass-r), var(--karam-glass-g), var(--karam-glass-b), 0.28);
+  border: 1.5px solid rgba(251, 240, 196, 0.44);
+  box-shadow:
+    0 22px 52px rgba(0, 0, 0, 0.52),
+    inset 0 0 0 1px rgba(251, 240, 196, 0.24);
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Lighter frosted smoked glass blur on mobile phones for silky 60fps scrolling */
+@media (max-width: 767px) {
+  .karam-hours-bar,
+  .karam-liquid-glass {
+    backdrop-filter: blur(11px) saturate(140%);
+    -webkit-backdrop-filter: blur(11px) saturate(140%);
+  }
+
+  .karam-card-glass {
+    backdrop-filter: blur(10px) saturate(138%);
+    -webkit-backdrop-filter: blur(10px) saturate(138%);
+  }
+
+  .karam-liquid-pill {
+    backdrop-filter: blur(10px) saturate(138%);
+    -webkit-backdrop-filter: blur(10px) saturate(138%);
+    background-color: rgba(var(--karam-glass-r), var(--karam-glass-g), var(--karam-glass-b), 0.34);
+  }
+}
+
+.cinematic-frame:hover {
+  box-shadow:
+    0 26px 58px rgba(0, 0, 0, 0.6),
+    0 0 0 1.5px rgba(245, 201, 40, 0.68),
+    inset 0 0 0 1px rgba(251, 240, 196, 0.34);
+}
+
+@media (min-width: 768px) {
+  .cinematic-frame {
+    border-radius: 28px;
+  }
+}
+
+/* Studio food-photography clarity enhancement for menu dish photos (zero file bloat) */
+.karam-menu-vivid {
+  filter: brightness(1.07) contrast(1.11) saturate(1.22);
+}
+
+.karam-menu-vivid--soft {
+  filter: brightness(1.03) contrast(1.09) saturate(1.18);
+}
+
+.karam-menu-vivid--deep {
+  filter: brightness(1.19) contrast(1.13) saturate(1.22);
+}
+
+.karam-menu-vivid--ultra {
+  filter: brightness(1.28) contrast(1.15) saturate(1.2);
+}
+
+/* Pre-mastered studio photos (subtle optical polish without double-boosting) */
+.karam-menu-vivid--mastered {
+  filter: brightness(1.015) contrast(1.035) saturate(1.04);
+}
+
+/* Lightweight expandable language selector inside the mobile fullscreen menu */
+.karam-lang-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease-out;
+}
+
+.karam-lang-accordion--open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .karam-cinema-bg__motion {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .karam-stagger-reveal,
+  .karam-text-unit,
+  .karam-fx,
+  .karam-typo-rise,
+  .karam-typo-fade,
+  .karam-img-loaded {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+  .karam-img-shimmer {
+    animation: none !important;
+  }
+  .karam-lang-accordion {
+    transition: none !important;
+  }
+  .karam-fx .karam-fx-img {
+    transform: none !important;
+  }
+  .karam-fx::after,
+  .karam-hero-champagne-gold,
+  .karam-banner-rise,
+  .karam-lightbox-enter {
+    animation: none !important;
+    transform: none !important;
+  }
+}
