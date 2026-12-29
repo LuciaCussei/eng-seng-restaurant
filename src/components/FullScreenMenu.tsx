@@ -103,7 +103,7 @@ export function FullScreenMenu({
             className="block h-full w-full object-cover"
           />
         </picture>
-        <div className="absolute inset-0 bg-black/18" />
+        <div className="absolute inset-0 bg-black/22" />
       </div>
 
       {/* Luxury circular white Close button in upper-right corner */}

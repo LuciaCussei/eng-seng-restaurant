@@ -27,7 +27,7 @@ export function ConfigNoticeModal({ title, message, onClose }: ConfigNoticeModal
       onClick={onClose}
     >
       <div
-        className="karam-liquid-glass w-full max-w-md rounded-2xl p-6 text-[#f3dc93]"
+        className="karam-lightbox-enter karam-liquid-glass w-full max-w-md rounded-2xl p-6 text-[#f3dc93]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-3 flex items-center justify-between">

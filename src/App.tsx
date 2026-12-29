@@ -119,6 +119,15 @@ function RouteAwareBackground() {
   return <CinematicBackground mode="page" />;
 }
 
+function RouteTransition({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  return (
+    <div key={pathname} className="karam-route-enter">
+      {children}
+    </div>
+  );
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState("en");
@@ -178,6 +187,7 @@ export default function App() {
           <BookingProvider>
           <AppErrorBoundary>
           <Suspense fallback={<div className="karam-page-bg min-h-screen" aria-hidden="true" />}>
+            <RouteTransition>
             <Routes>
               <Route
                 path="/"
@@ -264,6 +274,7 @@ export default function App() {
                 }
               />
             </Routes>
+            </RouteTransition>
           </Suspense>
           </AppErrorBoundary>
         </BookingProvider>

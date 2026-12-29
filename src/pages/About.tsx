@@ -105,7 +105,7 @@ export function AboutPage({
                   avifSrcSet="/assets/optimized/brand/about-exterior-sm.avif 760w, /assets/optimized/brand/about-exterior.avif 1254w"
                   webpSrcSet="/assets/optimized/brand/about-exterior-sm.webp 760w, /assets/optimized/brand/about-exterior.webp 1254w"
                   sizes="(max-width: 767px) 95vw, 840px"
-                  fallbackSrc="/assets/aistudio/file_00000000fc5c9246910f62258bed0ab8_2db807ef.png"
+                  fallbackSrc="/assets/optimized/brand/about-exterior.webp"
                   width={1254}
                   height={1254}
                   loading="eager"

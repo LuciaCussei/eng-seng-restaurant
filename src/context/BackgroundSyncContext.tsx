@@ -23,7 +23,7 @@ export const HERO_SLIDES: SyncSlide[] = [
     avifSrc: "/assets/optimized/brand/hero-v2.avif",
     mobileSrc: "/assets/optimized/brand/hero-v2-sm.webp",
     mobileAvifSrc: "/assets/optimized/brand/hero-v2-sm.avif",
-    fallbackSrc: "/assets/aistudio/file_00000000ae0492108ee5ae8b01f5c6c0_bd82ec3c.png",
+    fallbackSrc: "/assets/optimized/brand/hero-v2.webp",
     lqip: "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAADwBACdASoQABgAPuleqE0pJSOiMAgBIB0JbACdMoMYHYV7ykRGIVvzu3fvi/1egpwA/eNgfIJgh4RAKYToKfyjHOMKImdOfcQFM5TajH3np41CRVmyBFh0NNd+isejFvEWWGWzWh4r+PZa4tJllWRRL6sotmnWBfOzUHmGK/tk5k3/2yAaAFtmxgzvB7Kxfr/Y1Rj9MOSUNJ9mbb9vg2E+YXnce+1bIzZST9rj1cDvKr10DfM2lZPob5oCaXJoDJMQn/4sRf3FsXlNHQ1TsmOt92jLN2fgAAA=",
     position: "50% 55%",
   },

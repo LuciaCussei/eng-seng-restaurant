@@ -283,7 +283,7 @@ export function ChooseDishesPage({
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t.chooseDishes.searchPlaceholder}
               aria-label={t.chooseDishes.searchPlaceholder}
-              className="karam-liquid-input w-full rounded-full py-3 pe-10 ps-11 text-[15px] text-[#fcf0c6] placeholder-[#f3dc93]/65 backdrop-blur-md focus:outline-none"
+              className="karam-liquid-input w-full rounded-full py-3 pe-10 ps-11 text-[15px] text-[#fcf0c6] placeholder-[#f3dc93]/65 focus:outline-none"
             />
             {query && (
               <button

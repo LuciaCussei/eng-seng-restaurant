@@ -59,19 +59,3 @@ export function preloadImage(url: string | undefined, high = false): void {
   }
   drainQueue();
 }
-
-export function preloadResponsiveImage(opts: {
-  webpMobile?: string;
-  webpDesktop?: string;
-  mobileBreakpointW?: number;
-  high?: boolean;
-}): Promise<void> {
-  if (typeof window === "undefined") return Promise.resolve();
-  const bp = opts.mobileBreakpointW ?? 767;
-  const isMobile = window.innerWidth <= bp;
-  const target = isMobile
-    ? (opts.webpMobile ?? opts.webpDesktop)
-    : (opts.webpDesktop ?? opts.webpMobile);
-  preloadImage(target, opts.high);
-  return Promise.resolve();
-}

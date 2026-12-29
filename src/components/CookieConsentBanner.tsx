@@ -13,7 +13,7 @@ import {
  */
 export function CookieConsentBanner() {
   const { t } = useI18n();
-  const [visible, setVisible] = useState<boolean>(() => getCookieConsent() === null);
+  const [visible, setVisible] = useState<boolean>(true);
   const [canDismiss, setCanDismiss] = useState<boolean>(false);
 
   const openFromFooter = useCallback(() => {
