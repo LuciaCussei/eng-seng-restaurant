@@ -65,7 +65,7 @@ export default defineConfig(() => {
                 /\/assets\/(?:optimized|aistudio)\/.*\.(?:avif|webp|png|jpg|jpeg)(?:\?.*)?$/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'eng-seng-images-cache-v2',
+                cacheName: 'eng-seng-images-cache-v3',
                 expiration: {
                   maxEntries: 800,
                   maxAgeSeconds: 60 * 60 * 24 * 30, // 30 days

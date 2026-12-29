@@ -1,7 +1,6 @@
-import { memo, useEffect, useMemo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import { getFeaturedDishAlt } from "../i18n/featuredDishAlts";
-import { preloadResponsiveImage } from "../utils/imagePreloader";
 import { DishLightbox } from "./DishLightbox";
 import { MaskedTextReveal, ParallaxFrame, useRevealInView } from "./Motion";
 import { SafeImage } from "./SafeImage";
@@ -346,34 +345,13 @@ const RevealSlide = memo(function RevealSlide({ dish, index, onOpen }: RevealSli
     rootMargin: "0px 0px -36px 0px",
   });
 
-  // Gently warm only the very next card right ahead of viewport so images open fast without saturating bandwidth
-  useEffect(() => {
-    const nextDish = CINEMATIC_DISHES[index + 1];
-    if (!nextDish) return;
-    const node = ref.current;
-    if (!node || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          observer.disconnect();
-          void preloadResponsiveImage({
-            webpMobile: nextDish.mobileImage,
-            webpDesktop: nextDish.image,
-            mobileBreakpointW: 767,
-            high: false,
-          });
-        }
-      },
-      { rootMargin: "0px 0px 360px 0px", threshold: 0.01 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [index, ref]);
-
   const revealClass = `karam-fx ${FX_VARIANTS[index % FX_VARIANTS.length]} ${
     isVisible ? "karam-fx--visible" : ""
   }`;
 
+  const avifMobile = dish.mobileImage.replace(/\.webp$/, ".avif");
+  const avifDesktop = dish.image.replace(/\.webp$/, ".avif");
+  const avifSrcSet = `${avifMobile} 520w, ${avifDesktop} 880w`;
   const webpSrcSet = `${dish.mobileImage} 520w, ${dish.image} 880w`;
   const imgClass = `karam-fx-img block h-full w-full object-cover ${
     dish.objectPositionClass ?? "object-center"
@@ -396,7 +374,9 @@ const RevealSlide = memo(function RevealSlide({ dish, index, onOpen }: RevealSli
             <SafeImage
               src={dish.image}
               lqip={dish.lqip}
+              avifSrcSet={avifSrcSet}
               webpSrcSet={webpSrcSet}
+              fallbackSrc={dish.image}
               sizes={dish.sizes}
               width={dish.width}
               height={dish.height}
@@ -425,21 +405,6 @@ export function FeaturedDishes() {
       })),
     [code],
   );
-
-  // Warm only the first 2 featured dishes gently after Hero paints
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      for (const dish of CINEMATIC_DISHES.slice(0, 2)) {
-        void preloadResponsiveImage({
-          webpMobile: dish.mobileImage,
-          webpDesktop: dish.image,
-          mobileBreakpointW: 767,
-          high: false,
-        });
-      }
-    }, 350);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   return (
     <section

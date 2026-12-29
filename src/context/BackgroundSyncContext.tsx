@@ -5,16 +5,26 @@ export interface SyncSlide {
   src: string;
   avifSrc?: string;
   mobileSrc?: string;
+  mobileAvifSrc?: string;
+  fallbackSrc?: string;
+  lqip?: string;
   position: string;
 }
 
 /**
- * Signature Hero photograph supplied by the user for Eng Seng Restaurant (永成餐室).
+ * Signature Hero photograph supplied by the user for Eng Seng Restaurant (永成餐室),
+ * served as high-clarity responsive AVIF/WebP (118–201 KB AVIF vs 2.6 MB raw PNG)
+ * with original PNG fallback for sub-1s first paint.
  */
 export const HERO_SLIDES: SyncSlide[] = [
   {
     id: "hero-exterior",
-    src: "/assets/aistudio/file_00000000ae0492108ee5ae8b01f5c6c0_bd82ec3c.png",
+    src: "/assets/optimized/brand/hero-v2.webp",
+    avifSrc: "/assets/optimized/brand/hero-v2.avif",
+    mobileSrc: "/assets/optimized/brand/hero-v2-sm.webp",
+    mobileAvifSrc: "/assets/optimized/brand/hero-v2-sm.avif",
+    fallbackSrc: "/assets/aistudio/file_00000000ae0492108ee5ae8b01f5c6c0_bd82ec3c.png",
+    lqip: "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAADwBACdASoQABgAPuleqE0pJSOiMAgBIB0JbACdMoMYHYV7ykRGIVvzu3fvi/1egpwA/eNgfIJgh4RAKYToKfyjHOMKImdOfcQFM5TajH3np41CRVmyBFh0NNd+isejFvEWWGWzWh4r+PZa4tJllWRRL6sotmnWBfOzUHmGK/tk5k3/2yAaAFtmxgzvB7Kxfr/Y1Rj9MOSUNJ9mbb9vg2E+YXnce+1bIzZST9rj1cDvKr10DfM2lZPob5oCaXJoDJMQn/4sRf3FsXlNHQ1TsmOt92jLN2fgAAA=",
     position: "50% 55%",
   },
 ];

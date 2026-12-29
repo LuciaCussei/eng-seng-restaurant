@@ -27,7 +27,7 @@ export function Header({
   if (overlayOnHero) {
     return (
       <header className="karam-hero-header-enter pointer-events-none absolute top-3 right-2.5 left-2.5 z-30 sm:top-4 sm:right-5 sm:left-5 md:top-5 md:right-8 md:left-8">
-        <div className="pointer-events-auto mx-auto flex h-[50px] w-full max-w-5xl items-center justify-between gap-2 rounded-full border border-[#f5d76e]/30 bg-[linear-gradient(145deg,rgba(var(--karam-glass-r),var(--karam-glass-g),var(--karam-glass-b),0.26)_0%,rgba(22,18,8,0.58)_100%)] px-2.5 shadow-[0_10px_28px_rgba(0,0,0,0.38)] backdrop-blur-[16px] sm:h-[58px] sm:gap-3 sm:px-4 sm:backdrop-blur-[20px] md:h-[66px] md:px-6">
+        <div className="karam-header-glass pointer-events-auto mx-auto flex h-[50px] w-full max-w-5xl items-center justify-between gap-2 rounded-full px-2.5 sm:h-[58px] sm:gap-3 sm:px-4 md:h-[66px] md:px-6">
           {/* Left: Round golden emblem + gold Eng Seng Restaurant wordmark */}
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <BrandEmblem

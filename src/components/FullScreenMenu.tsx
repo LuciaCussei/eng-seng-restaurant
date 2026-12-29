@@ -79,22 +79,31 @@ export function FullScreenMenu({
       {/* Original crisp Eng Seng Restaurant exterior photograph visible clearly around the frosted glass card */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
         <picture className="block h-full w-full">
+          {bgSlide.avifSrc && bgSlide.mobileAvifSrc && (
+            <source
+              type="image/avif"
+              srcSet={`${bgSlide.mobileAvifSrc} 720w, ${bgSlide.avifSrc} 1024w`}
+              sizes="100vw"
+            />
+          )}
           {bgSlide.mobileSrc && (
             <source
               type="image/webp"
-              media="(max-width: 768px)"
-              srcSet={bgSlide.mobileSrc}
+              srcSet={`${bgSlide.mobileSrc} 720w, ${bgSlide.src} 1024w`}
+              sizes="100vw"
             />
           )}
           <img
             src={bgSlide.src}
             alt=""
+            width={1024}
+            height={1536}
             decoding="async"
             style={{ objectPosition: bgSlide.position }}
             className="block h-full w-full object-cover"
           />
         </picture>
-        <div className="absolute inset-0 bg-black/22" />
+        <div className="absolute inset-0 bg-black/18" />
       </div>
 
       {/* Luxury circular white Close button in upper-right corner */}

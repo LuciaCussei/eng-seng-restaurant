@@ -9,9 +9,9 @@ export interface CookieConsentState {
   version: number;
 }
 
-const CONSENT_VERSION = 2;
-const STORAGE_KEY = "eng_seng_cookie_consent_v1";
-const COOKIE_NAME = "eng_seng_cookie_consent";
+const CONSENT_VERSION = 3;
+const STORAGE_KEY = "eng_seng_cookie_consent_v3";
+const COOKIE_NAME = "eng_seng_cookie_consent_v3";
 const OPEN_PREFERENCES_EVENT = "eng-seng-open-cookie-preferences";
 
 function isValidConsent(value: unknown): value is CookieConsentState {
@@ -19,6 +19,7 @@ function isValidConsent(value: unknown): value is CookieConsentState {
   const candidate = value as Record<string, unknown>;
   return (
     candidate.necessary === true &&
+    candidate.version === CONSENT_VERSION &&
     typeof candidate.analytics === "boolean" &&
     typeof candidate.marketing === "boolean" &&
     (candidate.decision === "accepted" || candidate.decision === "rejected") &&

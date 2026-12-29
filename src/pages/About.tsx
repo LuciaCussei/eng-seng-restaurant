@@ -101,7 +101,11 @@ export function AboutPage({
             >
               <ParallaxFrame strength={14}>
                 <SafeImage
-                  src="/assets/aistudio/file_00000000fc5c9246910f62258bed0ab8_2db807ef.png"
+                  src="/assets/optimized/brand/about-exterior.webp"
+                  avifSrcSet="/assets/optimized/brand/about-exterior-sm.avif 760w, /assets/optimized/brand/about-exterior.avif 1254w"
+                  webpSrcSet="/assets/optimized/brand/about-exterior-sm.webp 760w, /assets/optimized/brand/about-exterior.webp 1254w"
+                  sizes="(max-width: 767px) 95vw, 840px"
+                  fallbackSrc="/assets/aistudio/file_00000000fc5c9246910f62258bed0ab8_2db807ef.png"
                   width={1254}
                   height={1254}
                   loading="eager"
@@ -123,6 +127,10 @@ export function AboutPage({
                 <ParallaxFrame strength={14}>
                   <SafeImage
                     src="/assets/optimized/brand/eng-seng-about-facade.webp"
+                    avifSrcSet="/assets/optimized/brand/eng-seng-about-facade.avif 960w"
+                    webpSrcSet="/assets/optimized/brand/eng-seng-about-facade.webp 960w"
+                    sizes="(max-width: 639px) 95vw, 440px"
+                    fallbackSrc="/assets/optimized/brand/eng-seng-about-facade.webp"
                     width={960}
                     height={556}
                     loading="eager"
@@ -142,6 +150,10 @@ export function AboutPage({
                 <ParallaxFrame strength={14}>
                   <SafeImage
                     src="/assets/optimized/brand/eng-seng-about-interior.webp"
+                    avifSrcSet="/assets/optimized/brand/eng-seng-about-interior.avif 960w"
+                    webpSrcSet="/assets/optimized/brand/eng-seng-about-interior.webp 960w"
+                    sizes="(max-width: 639px) 95vw, 440px"
+                    fallbackSrc="/assets/optimized/brand/eng-seng-about-interior.webp"
                     width={960}
                     height={562}
                     loading="eager"
