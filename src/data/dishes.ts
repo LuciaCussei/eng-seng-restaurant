@@ -46,8 +46,9 @@ export const MENU_CATEGORIES: MenuCategory[] = [
  * - Salted Fried Prawn price is "25,00 SGD" (clearly visible in Screenshot_20261228-122314).
  * - The 4 dishes with no price shown in any screenshot (Grouper, Seabass, Curry Fish Head, Mee Goreng)
  *   are kept empty ("") — never guessed or invented.
- * - Individual dish photos are marked isPhotoPending: true until the image-generation daily quota resets,
- *   so no unrelated or substituted images are shown.
+ * - 6 unique photorealistic dish photos (Sides & Live Crabs) are stored as compressed 800x800 WebP in
+ *   /public/assets/optimized/menu/. The remaining 45 dishes remain marked isPhotoPending: true until
+ *   generated in subsequent batches, so no unrelated or substituted images are shown.
  */
 export const MENU_ITEMS: MenuDishItem[] = [
   // 1. Sides (4)
@@ -57,8 +58,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Fried Dough Fritters W Sotong Paste",
     description: "(8pcs) 鱿鱼酱油条(8条)",
     price: "10,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/fried-dough-fritters-w-sotong-paste.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -67,8 +68,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Hae Zhor",
     description: "(Beancurd skin prawn roll) (8pcs) 虾枣(腐皮虾卷) (8片)",
     price: "15,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/hae-zhor.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -77,8 +78,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Man Tou",
     description: "(6pcs) 馒头(6粒)",
     price: "5,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/man-tou.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -87,8 +88,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "White Rice",
     description: "白饭",
     price: "1,20 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/white-rice.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
 
@@ -99,8 +100,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Medium Crab (中蟹)",
     description: "Black pepper/chilli/steam/tomato (黑胡椒/辣椒/清蒸/番茄)",
     price: "$82/pc",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/medium-crab.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -109,8 +110,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Large Crab (大蟹)",
     description: "Black pepper/chilli/steam/tomato (黑胡椒/辣椒/清蒸/番茄)",
     price: "$95/kg",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/large-crab.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
 
