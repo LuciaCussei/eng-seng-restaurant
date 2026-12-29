@@ -3,9 +3,17 @@ build/
 dist/
 dist-single/
 dev-dist/
+.next/
+.cache/
+.vite/
 .aistudio/
 coverage/
+.vscode/
+.idea/
 .DS_Store
+Thumbs.db
+*.swp
+*.swo
 *.log
 *.tmp
 *.bak

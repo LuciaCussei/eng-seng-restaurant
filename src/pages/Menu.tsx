@@ -8,9 +8,9 @@ import { MaskedTextReveal, StaggerItem, useRevealInView } from "../components/Mo
 import { SafeImage } from "../components/SafeImage";
 import { SocialLinks } from "../components/SocialLinks";
 import { MENU_CATEGORIES, MENU_ITEMS, type MenuDishItem } from "../data/dishes";
+import { MENU_LQIP } from "../data/menuLqip";
 import { useI18n } from "../i18n/I18nContext";
 import { getCategoryLabel, getLocalizedDish } from "../i18n/menuArabic";
-import { preloadResponsiveImage } from "../utils/imagePreloader";
 import { openCookiePreferences } from "../utils/cookieConsent";
 
 interface MenuPageProps {
@@ -65,27 +65,6 @@ const MenuDishCard = memo(function MenuDishCard({
     threshold: 0.04,
     rootMargin: "0px 0px -24px 0px",
   });
-
-  useEffect(() => {
-    if (!hasPhoto || isAboveFold) return;
-    const node = ref.current;
-    if (!node || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          observer.disconnect();
-          void preloadResponsiveImage({
-            webpMobile: item.image,
-            webpDesktop: item.image,
-            mobileBreakpointW: 480,
-          });
-        }
-      },
-      { rootMargin: "0px 0px 450px 0px", threshold: 0.01 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [hasPhoto, isAboveFold, item.image, ref]);
 
   if (!hasPhoto) {
     return (
@@ -150,13 +129,16 @@ const MenuDishCard = memo(function MenuDishCard({
         >
           <SafeImage
             src={item.image}
-            sizes="(max-width: 767px) 94vw, 520px"
+            lqip={MENU_LQIP[item.id]}
+            avifSrcSet={`/assets/optimized/menu/${item.id}-sm.avif 480w, /assets/optimized/menu/${item.id}.avif 800w`}
+            webpSrcSet={`/assets/optimized/menu/${item.id}-sm.webp 480w, ${item.image} 800w`}
+            sizes="(max-width: 767px) 92vw, 480px"
             fallbackSrc={item.image}
-            width={960}
-            height={960}
+            width={800}
+            height={800}
             alt={localized.name}
-            loading={fxIndex < 4 ? "eager" : "lazy"}
-            fetchPriority={isAboveFold && fxIndex < 2 ? "high" : "auto"}
+            loading={isAboveFold ? "eager" : "lazy"}
+            fetchPriority={isAboveFold && fxIndex === 0 ? "high" : "auto"}
             decoding="async"
             className="karam-fx-img karam-menu-vivid block h-full w-full object-cover object-center"
           />
@@ -395,7 +377,7 @@ export function MenuPage({
                       }
                     });
                   }}
-                  className={`flex h-[40px] shrink-0 items-center justify-center rounded-full px-4.5 text-[13.5px] whitespace-nowrap transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e7c673] active:scale-95 sm:h-[42px] sm:px-5 sm:text-[14.5px] ${
+                  className={`flex h-[40px] shrink-0 items-center justify-center rounded-full px-4.5 text-[13.5px] whitespace-nowrap transition-[transform,background-color,box-shadow,border-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e7c673] active:scale-95 sm:h-[42px] sm:px-5 sm:text-[14.5px] ${
                     active
                       ? "karam-gold-btn karam-no-sheen font-bold text-[#111111]"
                       : "karam-liquid-pill font-semibold text-white/90"
@@ -429,6 +411,7 @@ export function MenuPage({
             <section
               key={category.id}
               aria-labelledby={`menu-section-${category.id}`}
+              className={sectionIdx > 0 ? "karam-menu-section" : undefined}
             >
               {/* Category heading with gold diamond lines */}
               <div className="mb-4 flex items-center justify-center gap-3 sm:mb-6 sm:gap-5">

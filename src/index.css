@@ -170,6 +170,23 @@ a,
 
 .karam-menu-card {
   contain: layout style;
+  transition:
+    transform 280ms var(--motion-ease),
+    border-color 240ms ease,
+    box-shadow 280ms var(--motion-ease);
+}
+
+/* Skip offscreen menu section layout/paint work on long mobile scrolls */
+.karam-menu-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .karam-menu-card.karam-card-visible:hover,
+  .karam-menu-card.karam-stagger-reveal--visible:hover {
+    transform: translate3d(0, -4px, 0);
+  }
 }
 
 /* Instant soft blurred dish preview (replaces empty green rectangles on slow connections) */
@@ -206,7 +223,7 @@ a,
 
 @keyframes karamImgFadeIn {
   from {
-    opacity: 0.88;
+    opacity: 0.72;
   }
   to {
     opacity: 1;
@@ -214,7 +231,7 @@ a,
 }
 
 .karam-img-loaded {
-  animation: karamImgFadeIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: karamImgFadeIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Transparent page wrapper sitting cleanly above the synchronized cinematic background */
@@ -491,8 +508,9 @@ a,
   opacity: 0;
   backface-visibility: hidden;
   transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.64s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .karam-fx .karam-fx-img {
@@ -515,14 +533,16 @@ a,
 }
 
 .karam-fx--aperture {
-  transform: translate3d(0, 52px, 0) scale(0.93);
+  transform: translate3d(0, 44px, 0) scale(0.94);
+  clip-path: inset(5% 0% 0% 0%);
 }
 .karam-fx--aperture .karam-fx-img {
-  transform: scale(1.08);
+  transform: scale(1.07);
 }
 
 .karam-fx--horizon {
-  transform: translate3d(0, 64px, 0) scale(0.95);
+  transform: translate3d(0, 50px, 0) scale(0.95);
+  clip-path: inset(6% 0% 0% 0%);
 }
 .karam-fx--horizon .karam-fx-img {
   transform: scale(1.06) translate3d(0, 2.5%, 0);
@@ -578,10 +598,11 @@ a,
 }
 
 .karam-fx--iris {
-  transform: scale(1.06);
+  transform: scale(1.04);
+  clip-path: inset(4% 4% 4% 4%);
 }
 .karam-fx--iris .karam-fx-img {
-  transform: scale(1.08);
+  transform: scale(1.07);
 }
 
 .karam-fx--flip-left {
@@ -619,52 +640,36 @@ a,
   transform: scale(1.06) translate3d(2%, -1.5%, 0);
 }
 
-.karam-fx--visible {
+.karam-fx--visible,
+.karam-fx--tilt.karam-fx--visible,
+.karam-fx--flip-left.karam-fx--visible,
+.karam-fx--flip-right.karam-fx--visible,
+.karam-fx--slice.karam-fx--visible,
+.karam-fx--glide-right.karam-fx--visible,
+.karam-fx--drop.karam-fx--visible,
+.karam-fx--drop-left.karam-fx--visible,
+.karam-fx--drop-right.karam-fx--visible {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
-}
-.karam-fx--tilt.karam-fx--visible {
-  transform: translate3d(0, 0, 0) scale(1);
-}
-.karam-fx--flip-left.karam-fx--visible,
-.karam-fx--flip-right.karam-fx--visible {
-  transform: translate3d(0, 0, 0) scale(1);
-}
-.karam-fx--slice.karam-fx--visible,
-.karam-fx--glide-right.karam-fx--visible {
-  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0% 0% 0% 0%);
 }
 .karam-fx--curtain.karam-fx--visible,
 .karam-fx--orbit.karam-fx--visible {
   transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  clip-path: inset(0% 0% 0% 0%);
 }
 .karam-fx--iris.karam-fx--visible {
   transform: scale(1);
-}
-.karam-fx--drop.karam-fx--visible,
-.karam-fx--drop-left.karam-fx--visible,
-.karam-fx--drop-right.karam-fx--visible {
-  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0% 0% 0% 0%);
 }
 .karam-fx--visible .karam-fx-img {
   transform: scale(1) translate3d(0, 0, 0) rotate(0deg);
 }
 .karam-fx--visible::after {
-  animation: karamOpticalSweep 0.72s cubic-bezier(0.16, 1, 0.3, 1) 80ms 1 both;
+  animation: karamOpticalSweep 0.68s cubic-bezier(0.16, 1, 0.3, 1) 70ms 1 both;
 }
 
-/* Smooth GPU entrance animations for Cookie Consent Banner & Lightbox/Policy Modals */
-@keyframes karamBannerRise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 22px, 0) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
+/* Smooth GPU entrance animation for Lightbox/Policy Modals */
 @keyframes karamLightboxEnter {
   from {
     opacity: 0;
@@ -676,10 +681,6 @@ a,
   }
 }
 
-.karam-banner-rise {
-  animation: karamBannerRise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 .karam-lightbox-enter {
   animation: karamLightboxEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -687,7 +688,7 @@ a,
 /* Subtle futuristic zoom on desktop hover only (zero mobile overhead) */
 @media (hover: hover) and (pointer: fine) {
   .karam-fx--visible:hover .karam-fx-img {
-    transform: scale(1.04);
+    transform: scale(1.05);
   }
 }
 
@@ -1071,7 +1072,6 @@ a,
 }
 
 /* Clean dark text color for icons */
-.karam-btn-gold-icon,
 .karam-social-btn svg {
   color: #111111;
 }
@@ -1210,7 +1210,6 @@ a,
   }
   .karam-fx::after,
   .karam-hero-champagne-gold,
-  .karam-banner-rise,
   .karam-lightbox-enter {
     animation: none !important;
     transform: none !important;

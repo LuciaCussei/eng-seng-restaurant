@@ -114,7 +114,7 @@ export const RESTAURANT_CONFIG: RestaurantConfig = {
   name: "Eng Seng Restaurant",
   chineseName: "永成餐室",
   mallSignageLabel: "Tampines, Singapore",
-  heroImage: "/assets/optimized/brand/eng-seng-hero.webp",
+  heroImage: "/assets/aistudio/file_00000000ae0492108ee5ae8b01f5c6c0_bd82ec3c.png",
   heroCtaLabel: "Explore Menu",
   featuredHeadingLead: "FEATURED",
   featuredHeadingAccent: "DISHES",

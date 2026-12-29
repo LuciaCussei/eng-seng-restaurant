@@ -6,9 +6,9 @@ import { MaskedTextReveal, useRevealInView } from "../components/Motion";
 import { SafeImage } from "../components/SafeImage";
 import { useBooking } from "../context/BookingContext";
 import { MENU_CATEGORIES, MENU_ITEMS, type MenuDishItem } from "../data/dishes";
+import { MENU_LQIP } from "../data/menuLqip";
 import { useI18n } from "../i18n/I18nContext";
 import { getCategoryLabel, getLocalizedDish } from "../i18n/menuArabic";
-import { preloadResponsiveImage } from "../utils/imagePreloader";
 
 interface ChooseDishesPageProps {
   menuOpen: boolean;
@@ -58,26 +58,6 @@ const SelectableDishCard = memo(function SelectableDishCard({
   });
   const fxClass = CHOOSE_FX[fxIndex % CHOOSE_FX.length];
 
-  useEffect(() => {
-    if (!hasPhoto || fxIndex < 4) return;
-    const node = ref.current;
-    if (!node || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          observer.disconnect();
-          void preloadResponsiveImage({
-            webpMobile: dish.image,
-            webpDesktop: dish.image,
-          });
-        }
-      },
-      { rootMargin: "0px 0px 500px 0px", threshold: 0.01 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [hasPhoto, fxIndex, dish.image, ref]);
-
   return (
     <button
       ref={ref}
@@ -114,12 +94,15 @@ const SelectableDishCard = memo(function SelectableDishCard({
           >
             <SafeImage
               src={dish.image}
+              lqip={MENU_LQIP[dish.id]}
+              avifSrcSet={`/assets/optimized/menu/${dish.id}-sm.avif 480w, /assets/optimized/menu/${dish.id}.avif 800w`}
+              webpSrcSet={`/assets/optimized/menu/${dish.id}-sm.webp 480w, ${dish.image} 800w`}
               sizes="(max-width: 639px) 44vw, (max-width: 767px) 30vw, 240px"
               fallbackSrc={dish.image}
               width={480}
               height={480}
               alt={localized.name}
-              loading={fxIndex < 6 ? "eager" : "lazy"}
+              loading={fxIndex < 4 ? "eager" : "lazy"}
               fetchPriority={fxIndex < 2 ? "high" : "auto"}
               decoding="async"
               className="karam-fx-img karam-menu-vivid block h-full w-full object-cover object-center"

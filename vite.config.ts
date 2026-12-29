@@ -54,7 +54,7 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-          globIgnores: ['**/node_modules/**'],
+          globIgnores: ['**/node_modules/**', '**/assets/aistudio/**'],
           cleanupOutdatedCaches: true,
           skipWaiting: true,
           clientsClaim: true,
@@ -62,12 +62,12 @@ export default defineConfig(() => {
           runtimeCaching: [
             {
               urlPattern:
-                /\/assets\/optimized\/.*\.(?:webp|png|jpg|jpeg)(?:\?.*)?$/i,
+                /\/assets\/(?:optimized|aistudio)\/.*\.(?:avif|webp|png|jpg|jpeg)(?:\?.*)?$/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'eng-seng-images-cache-v1',
+                cacheName: 'eng-seng-images-cache-v2',
                 expiration: {
-                  maxEntries: 600,
+                  maxEntries: 800,
                   maxAgeSeconds: 60 * 60 * 24 * 30, // 30 days
                 },
                 cacheableResponse: {

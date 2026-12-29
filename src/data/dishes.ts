@@ -46,9 +46,9 @@ export const MENU_CATEGORIES: MenuCategory[] = [
  * - Salted Fried Prawn price is "25,00 SGD" (clearly visible in Screenshot_20261228-122314).
  * - The 4 dishes with no price shown in any screenshot (Grouper, Seabass, Curry Fish Head, Mee Goreng)
  *   are kept empty ("") — never guessed or invented.
- * - 6 unique photorealistic dish photos (Sides & Live Crabs) are stored as compressed 800x800 WebP in
- *   /public/assets/optimized/menu/. The remaining 45 dishes remain marked isPhotoPending: true until
- *   generated in subsequent batches, so no unrelated or substituted images are shown.
+ * - 50 unique photorealistic dish photos are stored as crisp 800x800 WebP in
+ *   /public/assets/optimized/menu/. Only Mee Goreng remains marked isPhotoPending: true because the
+ *   daily image generation quota was reached on the final image (never substituted with unrelated food).
  */
 export const MENU_ITEMS: MenuDishItem[] = [
   // 1. Sides (4)
@@ -122,8 +122,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Grouper",
     description: "Hk steamed/ deep fried (港蒸/油浸)",
     price: "",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/grouper.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -132,8 +132,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Seabass",
     description: "Hk steamed/ deep fried (港蒸/油浸)",
     price: "",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/seabass.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -142,8 +142,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Curry Fish Head",
     description: "(咖喱鱼头)",
     price: "",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/curry-fish-head.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -152,8 +152,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Ginger & Spring Onion Sliced Fish",
     description: "",
     price: "15,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/ginger-spring-onion-sliced-fish.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -162,8 +162,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Sweet & Sour Sliced Fish",
     description: "",
     price: "15,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/sweet-sour-sliced-fish.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
 
@@ -174,8 +174,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Sambal Lala",
     description: "",
     price: "16,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/sambal-lala.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -184,8 +184,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Ginger & Spring Onion Lala",
     description: "",
     price: "16,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/ginger-spring-onion-lala.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
 
@@ -196,8 +196,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Har Lok Prawn",
     description: "",
     price: "25,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/har-lok-prawn.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -206,8 +206,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Salted Fried Prawn",
     description: "",
     price: "25,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/salted-fried-prawn.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -216,8 +216,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "White Blanched Prawn",
     description: "",
     price: "25,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/white-blanched-prawn.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
 
@@ -228,8 +228,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Yang Zhou Fried Rice",
     description: "扬州炒饭",
     price: "5,50 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/yang-zhou-fried-rice.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -238,8 +238,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Mui Fan",
     description: "烩饭",
     price: "5,50 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/mui-fan.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -248,8 +248,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Salted Fish Fried Rice",
     description: "咸鱼炒饭",
     price: "6,50 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/salted-fish-fried-rice.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -258,8 +258,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Sambal Fried Rice",
     description: "叁峇炒饭",
     price: "6,50 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/sambal-fried-rice.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -268,8 +268,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Olive Veg Fried Rice",
     description: "橄榄菜炒饭",
     price: "6,50 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/olive-veg-fried-rice.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -278,8 +278,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Pineapple Fried Rice",
     description: "黄梨炒饭",
     price: "7,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/pineapple-fried-rice.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -288,8 +288,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Seafood Fried Rice",
     description: "海鲜炒饭",
     price: "7,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/seafood-fried-rice.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -298,8 +298,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Beef Fried Rice",
     description: "牛肉炒饭",
     price: "8,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/beef-fried-rice.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -308,8 +308,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Vegetarian Fried Rice",
     description: "素炒饭",
     price: "5,50 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/vegetarian-fried-rice.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
 
@@ -320,8 +320,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Prawn Paste Chicken W Rice",
     description: "虾酱鸡饭",
     price: "7,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/prawn-paste-chicken-w-rice.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -330,8 +330,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Pork Ribs W Rice",
     description: "排骨饭",
     price: "7,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/pork-ribs-w-rice.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -340,8 +340,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Sweet & Sour Pork W Rice",
     description: "咕噜肉饭",
     price: "7,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/sweet-sour-pork-w-rice.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -350,8 +350,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Curry Pork W Rice",
     description: "咖喱猪肉饭",
     price: "7,30 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/curry-pork-w-rice.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -360,8 +360,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Sliced Fish W Rice",
     description: "鱼片饭 (酸甜/姜葱/咖喱) (sweet & sour/ ginger & spring onion/ curry)",
     price: "7,50 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/sliced-fish-w-rice.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -370,8 +370,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Ginger & Spring Onion Beef W Rice",
     description: "姜葱牛肉饭",
     price: "8,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/ginger-spring-onion-beef-w-rice.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
 
@@ -382,8 +382,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Prawn Paste Chicken",
     description: "(7 pcs) 虾酱鸡(7片)",
     price: "12,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/prawn-paste-chicken.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
 
@@ -394,8 +394,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Pork Ribs",
     description: "排骨王",
     price: "13,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/pork-ribs.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -404,8 +404,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Sweet & Sour Pork",
     description: "咕噜肉",
     price: "13,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/sweet-sour-pork.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -414,8 +414,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Ginger & Spring Onion Sliced Pork",
     description: "姜葱猪肉片",
     price: "13,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/ginger-spring-onion-sliced-pork.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -424,8 +424,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Curry Sliced Pork",
     description: "咖喱猪肉片",
     price: "14,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/curry-sliced-pork.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
 
@@ -436,8 +436,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Stir Fry Beef W Ginger & Spring Onion",
     description: "姜葱炒牛肉",
     price: "18,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/stir-fry-beef-w-ginger-spring-onion.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
 
@@ -448,8 +448,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Stir Fry Venison With Ginger & Spring Onion",
     description: "姜葱炒鹿肉",
     price: "25,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/stir-fry-venison-with-ginger-spring-onion.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
 
@@ -460,8 +460,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Omelette",
     description: "(Onion/fu rong/shrimp) 煎蛋(洋葱/芙蓉/虾仁)",
     price: "10,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/omelette.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
 
@@ -472,8 +472,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Kang Kong",
     description: "(Sambal/garlic) 空心菜(参峇/蒜蓉)",
     price: "10,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/kang-kong.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -482,8 +482,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Nai Bai",
     description: "奶白菜",
     price: "10,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/nai-bai.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -492,8 +492,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Broccoli",
     description: "西兰花",
     price: "10,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/broccoli.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -502,8 +502,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Qing Long Cai",
     description: "青龙菜",
     price: "12,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/qing-long-cai.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -512,8 +512,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "French Bean",
     description: "四季豆",
     price: "12,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/french-bean.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
 
@@ -524,8 +524,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Hor Fun",
     description: "(Normal) 河粉(普通)",
     price: "6,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/hor-fun.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -534,8 +534,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Seafood Hor Fun",
     description: "海鲜河粉",
     price: "6,50 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/seafood-hor-fun.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -544,8 +544,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Hor Fun W Beef",
     description: "牛肉河粉",
     price: "8,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/hor-fun-w-beef.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -554,8 +554,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Vegetarian Hor Fun",
     description: "素河粉",
     price: "6,00 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/vegetarian-hor-fun.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -564,8 +564,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Seafood Mee Goreng",
     description: "海鲜炒面",
     price: "7,50 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/seafood-mee-goreng.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
   {
@@ -574,8 +574,8 @@ export const MENU_ITEMS: MenuDishItem[] = [
     name: "Sin Chew Bee Hoon",
     description: "星洲米粉",
     price: "7,50 SGD",
-    image: "",
-    isPhotoPending: true,
+    image: "/assets/optimized/menu/sin-chew-bee-hoon.webp",
+    isPhotoPending: false,
     isEditableTemplate: false,
   },
 

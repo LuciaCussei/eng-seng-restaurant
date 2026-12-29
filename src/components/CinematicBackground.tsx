@@ -52,6 +52,7 @@ export function CinematicBackground({ mode = "page" }: CinematicBackgroundProps)
       return new Promise((resolve) => {
         const loader = new Image();
         loader.decoding = "async";
+        let triedFallback = false;
         const done = (ok: boolean) => {
           loader.onload = null;
           loader.onerror = null;
@@ -64,8 +65,15 @@ export function CinematicBackground({ mode = "page" }: CinematicBackgroundProps)
             done(true);
           }
         };
-        loader.onerror = () => done(false);
-        loader.src = slide.src;
+        loader.onerror = () => {
+          if (!triedFallback && slide.avifSrc) {
+            triedFallback = true;
+            loader.src = slide.src;
+            return;
+          }
+          done(false);
+        };
+        loader.src = slide.avifSrc ?? slide.src;
       });
     };
 
@@ -157,25 +165,9 @@ export function CinematicBackground({ mode = "page" }: CinematicBackgroundProps)
             const zIndex = isPrev ? 2 : 1;
 
             return (
-              <img
+              <picture
                 key={slide.id}
-                ref={(el) => {
-                  imgRefs.current[index] = el;
-                }}
-                src={slide.src}
-                alt=""
-                loading={mode === "section" ? "lazy" : "eager"}
-                decoding="async"
-                fetchPriority={mode === "page" && isActive ? "high" : "low"}
-                onError={(e) => {
-                  const img = e.currentTarget;
-                  if (!img.dataset.retried) {
-                    img.dataset.retried = "1";
-                    img.src = `${slide.src}?r=1`;
-                  }
-                }}
                 style={{
-                  objectPosition: slide.position,
                   opacity: isPrev && fadeReady ? 0 : 1,
                   zIndex,
                   transition: isPrev
@@ -183,7 +175,28 @@ export function CinematicBackground({ mode = "page" }: CinematicBackgroundProps)
                     : "none",
                 }}
                 className="karam-cinema-bg__layer"
-              />
+              >
+                {slide.avifSrc && <source type="image/avif" srcSet={slide.avifSrc} />}
+                <img
+                  ref={(el) => {
+                    imgRefs.current[index] = el;
+                  }}
+                  src={slide.src}
+                  alt=""
+                  loading={mode === "section" ? "lazy" : "eager"}
+                  decoding="async"
+                  fetchPriority={mode === "page" && isActive ? "high" : "low"}
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (!img.dataset.retried) {
+                      img.dataset.retried = "1";
+                      img.src = `${slide.src}?r=1`;
+                    }
+                  }}
+                  style={{ objectPosition: slide.position }}
+                  className="block h-full w-full object-cover"
+                />
+              </picture>
             );
           })}
         </div>

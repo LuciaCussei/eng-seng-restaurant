@@ -101,16 +101,14 @@ export function AboutPage({
             >
               <ParallaxFrame strength={14}>
                 <SafeImage
-                  src="/assets/optimized/brand/eng-seng-hero.webp"
-                  webpSrcSet="/assets/optimized/brand/eng-seng-hero-mobile.webp 640w, /assets/optimized/brand/eng-seng-hero.webp 960w"
-                  sizes="(max-width: 767px) 95vw, 896px"
-                  width={960}
-                  height={960}
+                  src="/assets/aistudio/file_00000000fc5c9246910f62258bed0ab8_2db807ef.png"
+                  width={1254}
+                  height={1254}
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
                   alt={t.about.exteriorAlt}
-                  className="karam-fx-img aspect-square w-full object-cover object-center sm:aspect-[4/3]"
+                  className="karam-fx-img aspect-square w-full object-contain bg-[#001610]"
                 />
               </ParallaxFrame>
             </div>

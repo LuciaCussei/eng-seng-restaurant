@@ -30,29 +30,20 @@ export function Hero({
       className="relative z-10 w-full overflow-x-clip bg-[#001610]"
     >
       {/* Grand full-bleed Hero container meeting the slideshow section at an exact 0px seam */}
-      <div className="relative h-[92svh] min-h-[620px] max-h-[1080px] w-full sm:h-[96svh] md:h-[100svh] md:min-h-[760px] md:max-h-[1160px]">
+      <div className="relative h-[100svh] min-h-[100svh] max-h-[1080px] w-full md:h-[100svh] md:min-h-[760px] md:max-h-[1160px]">
         <div className="absolute inset-0 overflow-hidden">
           <div className="karam-hero-media-settle relative h-full w-full">
-            <picture className="block h-full w-full">
-              {exteriorSlide.mobileSrc && (
-                <source
-                  type="image/webp"
-                  media="(max-width: 768px)"
-                  srcSet={exteriorSlide.mobileSrc}
-                />
-              )}
-              <img
-                src={exteriorSlide.src}
-                alt={t.hero.exteriorAlt}
-                width={960}
-                height={960}
-                fetchPriority="high"
-                loading="eager"
-                decoding="async"
-                style={{ objectPosition: exteriorSlide.position }}
-                className="block h-full w-full object-cover"
-              />
-            </picture>
+            <img
+              src={exteriorSlide.src}
+              alt={t.hero.exteriorAlt}
+              width={1024}
+              height={1536}
+              fetchPriority="high"
+              loading="eager"
+              decoding="sync"
+              style={{ objectPosition: exteriorSlide.position }}
+              className="block h-full w-full object-cover"
+            />
           </div>
         </div>
 

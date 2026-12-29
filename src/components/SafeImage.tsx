@@ -12,6 +12,8 @@ interface SafeImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   fallbackSrc?: string;
   /** Optional ultra-tiny blurred preview data URI shown instantly at 0ms while loading. */
   lqip?: string;
+  /** Optional responsive AVIF srcSet rendered first inside <picture>. */
+  avifSrcSet?: string;
   /** Optional responsive WebP srcSet rendered inside <picture>. */
   webpSrcSet?: string;
 }
@@ -36,6 +38,7 @@ export function SafeImage({
   src,
   fallbackSrc,
   lqip,
+  avifSrcSet,
   webpSrcSet,
   srcSet,
   sizes,
@@ -96,7 +99,7 @@ export function SafeImage({
   }
 
   const effectiveWebpSrcSet = webpSrcSet ?? srcSet;
-  const usePicture = attempt === 0 && Boolean(effectiveWebpSrcSet);
+  const usePicture = attempt === 0 && Boolean(avifSrcSet || effectiveWebpSrcSet);
 
   const imgStyle =
     !loaded && lqip
@@ -158,6 +161,13 @@ export function SafeImage({
   if (usePicture) {
     return (
       <picture className="block h-full w-full">
+        {avifSrcSet && (
+          <source
+            type="image/avif"
+            srcSet={avifSrcSet}
+            sizes={sizes}
+          />
+        )}
         {effectiveWebpSrcSet && (
           <source
             type="image/webp"
