@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 interface NavigationButtonProps {
-  icon: ReactNode;
+  icon?: ReactNode;
   label: string;
   onClick: () => void;
 }
@@ -11,18 +11,17 @@ export function NavigationButton({ icon, label, onClick }: NavigationButtonProps
     <button
       type="button"
       onClick={onClick}
-      className="karam-nav-pill group flex min-h-[46px] w-full items-center gap-3 px-4 py-2 text-center active:scale-[0.97] sm:min-h-[50px] sm:gap-3.5 sm:px-5"
+      className="karam-nav-pill karam-no-sheen font-ui flex h-[46px] w-full cursor-pointer items-center justify-center gap-2.5 px-6 text-center text-[14.5px] leading-tight font-semibold tracking-[0.01em] text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-[48px] sm:text-[15px]"
     >
-      <span
-        aria-hidden="true"
-        className="flex h-5 w-5 shrink-0 items-center justify-center text-[#1a1204] transition-transform duration-100 group-hover:scale-105 sm:h-[22px] sm:w-[22px]"
-      >
-        {icon}
-      </span>
-      <span className="font-body-serif min-w-0 flex-1 text-center text-[15px] leading-tight font-bold tracking-[0.01em] text-[#1a1204] sm:text-[17px]">
-        {label}
-      </span>
-      <span aria-hidden="true" className="h-5 w-5 shrink-0 sm:h-[22px] sm:w-[22px]" />
+      {icon && (
+        <span
+          aria-hidden="true"
+          className="flex h-4 w-4 shrink-0 items-center justify-center text-[#111111]"
+        >
+          {icon}
+        </span>
+      )}
+      <span className="truncate">{label}</span>
     </button>
   );
 }

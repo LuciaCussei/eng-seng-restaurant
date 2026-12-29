@@ -245,9 +245,9 @@ export function ChooseDishesPage({
           <button
             type="button"
             onClick={() => navigate("/booking")}
-            className="karam-liquid-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-[#fbf0c4]"
+            className="karam-nav-pill karam-no-sheen inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-[#111111]"
           >
-            <ArrowLeft className="h-4 w-4 text-[#e7c673] rtl:rotate-180" aria-hidden="true" />
+            <ArrowLeft className="h-4 w-4 text-[#111111] rtl:rotate-180" aria-hidden="true" />
             <span>{t.chooseDishes.backToBooking}</span>
           </button>
 
@@ -340,7 +340,7 @@ export function ChooseDishesPage({
                 }}
                 className={`flex h-9 shrink-0 items-center justify-center rounded-full px-3.5 text-[12.5px] whitespace-nowrap transition-transform duration-100 active:scale-95 sm:h-9.5 sm:px-4 sm:text-[13.5px] ${
                   active
-                    ? "karam-gold-btn karam-no-sheen font-bold text-[#1a1204]"
+                    ? "karam-gold-btn karam-no-sheen font-bold text-[#111111]"
                     : "karam-liquid-pill font-semibold text-[#fbf0c4]"
                 }`}
               >
@@ -377,7 +377,7 @@ export function ChooseDishesPage({
                     setActiveTab("all");
                     setSelectedCategory("all");
                   }}
-                  className="karam-gold-btn mt-4 rounded-full px-5 py-2.5 text-sm font-bold text-[#1a1204]"
+                  className="karam-gold-btn mt-4 rounded-full px-5 py-2.5 text-sm font-bold text-[#111111]"
                 >
                   {t.chooseDishes.showAll}
                 </button>
@@ -441,9 +441,9 @@ export function ChooseDishesPage({
           <button
             type="button"
             onClick={() => navigate("/booking")}
-            className="karam-gold-btn inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-[14px] font-bold text-[#1a1204] sm:px-7"
+            className="karam-gold-btn inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-[14px] font-bold text-[#111111] sm:px-7"
           >
-            <Check className="h-4.5 w-4.5 stroke-[2.6] text-[#1a1204]" aria-hidden="true" />
+            <Check className="h-4.5 w-4.5 stroke-[2.6] text-[#111111]" aria-hidden="true" />
             <span>{totalCount > 0 ? `${t.chooseDishes.done} (${totalCount})` : t.chooseDishes.done}</span>
           </button>
         </div>

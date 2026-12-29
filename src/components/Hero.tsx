@@ -105,11 +105,11 @@ export function Hero({
                 <button
                   type="button"
                   onClick={() => navigate("/menu")}
-                  className="karam-gold-btn group inline-flex items-center justify-center gap-2 rounded-full px-8 py-2.5 text-[15px] font-bold tracking-[0.02em] text-[#1a1204] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fbf0c4] sm:px-11 sm:py-3 sm:text-[18px]"
+                  className="karam-gold-btn group inline-flex items-center justify-center gap-2 rounded-full px-8 py-2.5 text-[15px] font-bold tracking-[0.02em] text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-11 sm:py-3 sm:text-[18px]"
                 >
                   <span>{t.hero.exploreMenu}</span>
                   <ArrowRight
-                    className="h-4.5 w-4.5 stroke-[2.4] text-[#1a1204] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 sm:h-5 sm:w-5"
+                    className="h-4.5 w-4.5 stroke-[2.4] text-[#111111] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 sm:h-5 sm:w-5"
                     aria-hidden="true"
                   />
                 </button>

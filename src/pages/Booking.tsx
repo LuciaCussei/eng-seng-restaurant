@@ -362,7 +362,7 @@ export function BookingPage({
                   type="button"
                   onClick={() => setGuestCount(guestCount - 1)}
                   aria-label={t.booking.decreaseGuestsAria}
-                  className="karam-liquid-pill flex h-10 w-10 touch-manipulation items-center justify-center rounded-full text-[#fbf0c4]"
+                  className="karam-social-btn karam-no-sheen flex h-10 w-10 touch-manipulation items-center justify-center rounded-full text-[#111111]"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
@@ -388,7 +388,7 @@ export function BookingPage({
                   type="button"
                   onClick={() => setGuestCount(guestCount + 1)}
                   aria-label={t.booking.increaseGuestsAria}
-                  className="karam-liquid-pill flex h-10 w-10 touch-manipulation items-center justify-center rounded-full text-[#fbf0c4]"
+                  className="karam-social-btn karam-no-sheen flex h-10 w-10 touch-manipulation items-center justify-center rounded-full text-[#111111]"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
@@ -420,9 +420,9 @@ export function BookingPage({
               <button
                 type="button"
                 onClick={() => navigate("/choose-dishes")}
-                className="karam-gold-btn inline-flex w-full touch-manipulation items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[14.5px] font-bold text-[#1a1204]"
+                className="karam-gold-btn inline-flex w-full touch-manipulation items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[14.5px] font-bold text-[#111111]"
               >
-                <UtensilsCrossed className="h-4.5 w-4.5 text-[#1a1204]" aria-hidden="true" />
+                <UtensilsCrossed className="h-4.5 w-4.5 text-[#111111]" aria-hidden="true" />
                 <span>
                   {selectedDishes.length > 0
                     ? t.booking.editDishes
@@ -544,17 +544,17 @@ export function BookingPage({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => handleValidationCheck(e)}
-                className="karam-gold-btn inline-flex w-full touch-manipulation items-center justify-center gap-2 rounded-full px-6 py-3 text-[15.5px] font-bold text-[#1a1204]"
+                className="karam-gold-btn inline-flex w-full touch-manipulation items-center justify-center gap-2 rounded-full px-6 py-3 text-[15.5px] font-bold text-[#111111]"
               >
-                <MessageCircle className="h-4.5 w-4.5 text-[#1a1204]" aria-hidden="true" />
+                <MessageCircle className="h-4.5 w-4.5 text-[#111111]" aria-hidden="true" />
                 <span>{t.booking.sendWhatsApp}</span>
               </a>
             ) : (
               <button
                 type="submit"
-                className="karam-gold-btn inline-flex w-full touch-manipulation items-center justify-center gap-2 rounded-full px-6 py-3 text-[15.5px] font-bold text-[#1a1204]"
+                className="karam-gold-btn inline-flex w-full touch-manipulation items-center justify-center gap-2 rounded-full px-6 py-3 text-[15.5px] font-bold text-[#111111]"
               >
-                <MessageCircle className="h-4.5 w-4.5 text-[#1a1204]" aria-hidden="true" />
+                <MessageCircle className="h-4.5 w-4.5 text-[#111111]" aria-hidden="true" />
                 <span>{t.booking.sendWhatsApp}</span>
               </button>
             )}

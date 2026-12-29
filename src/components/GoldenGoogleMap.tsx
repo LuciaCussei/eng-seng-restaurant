@@ -398,7 +398,7 @@ function RecenterControl({ lat, lng }: { lat: number; lng: number }) {
       aria-label="Center map on Eng Seng Restaurant"
       className="karam-social-btn flex h-10 w-10 items-center justify-center rounded-full"
     >
-      <Crosshair className="h-4.5 w-4.5 text-[#1a1204]" strokeWidth={2.4} aria-hidden="true" />
+      <Crosshair className="h-4.5 w-4.5 text-[#111111]" strokeWidth={2.4} aria-hidden="true" />
     </button>
   );
 }
@@ -452,10 +452,10 @@ export function GoldenGoogleMap({
             href={fallbackDirectionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="karam-gold-btn inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11.5px] font-bold text-[#1a1204]"
+            className="karam-gold-btn inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11.5px] font-bold text-[#111111]"
           >
             <span>Open in Google Maps</span>
-            <ExternalLink className="h-3.5 w-3.5 text-[#1a1204]" aria-hidden="true" />
+            <ExternalLink className="h-3.5 w-3.5 text-[#111111]" aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -494,7 +494,7 @@ export function GoldenGoogleMap({
                 onClick={() => setTheme("gold")}
                 className={`rounded-full px-3.5 py-1.5 transition ${
                   theme === "gold"
-                    ? "karam-gold-btn text-[#1a1204]"
+                    ? "karam-gold-btn text-[#111111]"
                     : "text-[#f3dc93] hover:text-[#fbf0c4]"
                 }`}
               >
@@ -505,7 +505,7 @@ export function GoldenGoogleMap({
                 onClick={() => setTheme("mono")}
                 className={`rounded-full px-3.5 py-1.5 transition ${
                   theme === "mono"
-                    ? "karam-gold-btn text-[#1a1204]"
+                    ? "karam-gold-btn text-[#111111]"
                     : "text-[#f3dc93] hover:text-[#fbf0c4]"
                 }`}
               >
@@ -530,10 +530,10 @@ export function GoldenGoogleMap({
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="karam-gold-btn inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-[#1a1204]"
+            className="karam-gold-btn inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-[#111111]"
           >
             <span>Route</span>
-            <ExternalLink className="h-3.5 w-3.5 text-[#1a1204]" aria-hidden="true" />
+            <ExternalLink className="h-3.5 w-3.5 text-[#111111]" aria-hidden="true" />
           </a>
         </div>
       )}

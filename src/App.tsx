@@ -77,7 +77,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="karam-nav-pill mt-6 inline-flex items-center justify-center px-6 py-2.5 font-body-serif text-sm font-bold text-[#1a1204]"
+            className="karam-nav-pill mt-6 inline-flex items-center justify-center px-6 py-2.5 font-body-serif text-sm font-bold text-[#111111]"
           >
             Reload Page
           </button>

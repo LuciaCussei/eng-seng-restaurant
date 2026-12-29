@@ -104,8 +104,8 @@ export function LanguageSelector({
         onClick={() => handleChoose(lang.code)}
         className={`flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-start text-[14px] transition-colors duration-150 ${
           isSelected
-            ? "karam-gold-btn karam-no-sheen font-bold text-[#1a1204]"
-            : "text-[#f3dc93] hover:bg-[#004635]"
+            ? "karam-gold-btn karam-no-sheen font-bold text-[#111111]"
+            : "text-white/90 hover:bg-white/15"
         }`}
       >
         <span className="flex min-w-0 items-center gap-2">
@@ -118,7 +118,7 @@ export function LanguageSelector({
           {lang.nativeLabel !== lang.label && (
             <span
               className={`shrink-0 text-[12px] ${
-                isSelected ? "text-[#1a1204]/80" : "text-[#e7c673]/85"
+                isSelected ? "text-[#111111]/75" : "text-white/70"
               }`}
             >
               {lang.nativeLabel}
@@ -128,7 +128,7 @@ export function LanguageSelector({
 
         {isSelected && (
           <Check
-            className="h-4 w-4 shrink-0 text-[#1a1204]"
+            className="h-4 w-4 shrink-0 text-[#111111]"
             strokeWidth={3}
             aria-hidden="true"
           />
@@ -150,7 +150,7 @@ export function LanguageSelector({
               right: coords.right,
               width: 232,
             }}
-            className="karam-dropdown-enter karam-liquid-glass fixed z-[9990] overflow-hidden rounded-2xl p-1.5 text-[#f3dc93]"
+            className="karam-dropdown-enter karam-liquid-glass fixed z-[9990] overflow-hidden rounded-2xl p-1.5 text-white"
           >
             <div className="space-y-1">{SUPPORTED_LANGUAGES.map(renderRow)}</div>
           </div>,
@@ -167,14 +167,14 @@ export function LanguageSelector({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={t.langSelector.buttonAria}
-        className={`karam-gold-btn flex shrink-0 items-center rounded-full font-bold whitespace-nowrap text-[#1a1204] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fbf0c4] ${
+        className={`karam-gold-btn flex shrink-0 items-center rounded-full font-bold whitespace-nowrap text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
           compact
             ? "gap-1 px-2.5 py-1 text-[11.5px] sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-[12.5px]"
             : "gap-1.5 px-3 py-1.5 text-[13px] sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-[14px]"
         }`}
       >
         <Globe
-          className={compact ? "h-3.5 w-3.5 text-[#1a1204]" : "h-3.5 w-3.5 text-[#1a1204] sm:h-4 sm:w-4"}
+          className={compact ? "h-3.5 w-3.5 text-[#111111]" : "h-3.5 w-3.5 text-[#111111] sm:h-4 sm:w-4"}
           strokeWidth={2.2}
           aria-hidden="true"
         />
@@ -191,7 +191,7 @@ export function LanguageSelector({
           </span>
         )}
         <ChevronDown
-          className={`h-3 w-3 text-[#1a1204] transition-transform duration-150 sm:h-3.5 sm:w-3.5 ${
+          className={`h-3 w-3 text-[#111111] transition-transform duration-150 sm:h-3.5 sm:w-3.5 ${
             open ? "rotate-180" : ""
           }`}
           strokeWidth={2.5}

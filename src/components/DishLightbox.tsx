@@ -82,7 +82,7 @@ export function DishLightbox({ items, activeIndex, onClose, onChangeIndex }: Dis
         aria-label={t.lightbox.closeAria}
         className="karam-social-btn absolute top-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full"
       >
-        <X className="h-6 w-6 text-[#1a1204]" strokeWidth={2.6} />
+        <X className="h-6 w-6 text-[#111111]" strokeWidth={2.6} />
       </button>
 
       <div
@@ -109,7 +109,7 @@ export function DishLightbox({ items, activeIndex, onClose, onChangeIndex }: Dis
                 aria-label={t.lightbox.prevAria}
                 className="karam-social-btn absolute top-1/2 left-2.5 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full"
               >
-                <ChevronLeft className="h-6 w-6 text-[#1a1204]" strokeWidth={2.6} />
+                <ChevronLeft className="h-6 w-6 text-[#111111]" strokeWidth={2.6} />
               </button>
               <button
                 type="button"
@@ -117,7 +117,7 @@ export function DishLightbox({ items, activeIndex, onClose, onChangeIndex }: Dis
                 aria-label={t.lightbox.nextAria}
                 className="karam-social-btn absolute top-1/2 right-2.5 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full"
               >
-                <ChevronRight className="h-6 w-6 text-[#1a1204]" strokeWidth={2.6} />
+                <ChevronRight className="h-6 w-6 text-[#111111]" strokeWidth={2.6} />
               </button>
             </>
           )}

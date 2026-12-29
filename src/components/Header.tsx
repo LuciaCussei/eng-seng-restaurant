@@ -59,15 +59,15 @@ export function Header({
                 aria-hidden="true"
               >
                 <defs>
-                  <linearGradient id="heroGoldMenuBars" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#fbf0c4" />
-                    <stop offset="50%" stopColor="#e7c673" />
-                    <stop offset="100%" stopColor="#c99d4a" />
+                  <linearGradient id="heroWhiteMenuBars" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#ffffff" />
+                    <stop offset="60%" stopColor="#f8fafc" />
+                    <stop offset="100%" stopColor="#eef2f6" />
                   </linearGradient>
                 </defs>
-                <rect x="2" y="2" width="32" height="3.2" rx="1.2" fill="url(#heroGoldMenuBars)" />
-                <rect x="2" y="11.4" width="32" height="3.2" rx="1.2" fill="url(#heroGoldMenuBars)" />
-                <rect x="2" y="20.8" width="32" height="3.2" rx="1.2" fill="url(#heroGoldMenuBars)" />
+                <rect x="2" y="2" width="32" height="3.2" rx="1.2" fill="url(#heroWhiteMenuBars)" />
+                <rect x="2" y="11.4" width="32" height="3.2" rx="1.2" fill="url(#heroWhiteMenuBars)" />
+                <rect x="2" y="20.8" width="32" height="3.2" rx="1.2" fill="url(#heroWhiteMenuBars)" />
               </svg>
             </button>
           </div>
@@ -86,7 +86,7 @@ export function Header({
           onClick={onOpenMenu}
           onPointerEnter={prefetchAllRoutes}
           onFocus={prefetchAllRoutes}
-          className="karam-social-btn flex h-10 w-10 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-[#fbf0c4]"
+          className="karam-social-btn flex h-10 w-10 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-white"
         >
           <svg
             viewBox="0 0 28 22"
@@ -94,18 +94,18 @@ export function Header({
             fill="none"
             aria-hidden="true"
           >
-            <rect x="1" y="1" width="26" height="3.4" rx="1.7" fill="#1a1204" />
-            <rect x="1" y="9.3" width="26" height="3.4" rx="1.7" fill="#1a1204" />
-            <rect x="1" y="17.6" width="26" height="3.4" rx="1.7" fill="#1a1204" />
+            <rect x="1" y="1" width="26" height="3.4" rx="1.7" fill="#111111" />
+            <rect x="1" y="9.3" width="26" height="3.4" rx="1.7" fill="#111111" />
+            <rect x="1" y="17.6" width="26" height="3.4" rx="1.7" fill="#111111" />
           </svg>
         </button>
 
         {showHomeLink && (
           <Link
             to="/"
-            className="karam-gold-btn flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-bold text-[#1a1204]"
+            className="karam-gold-btn flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-bold text-[#111111]"
           >
-            <Home className="h-3.5 w-3.5 text-[#1a1204]" strokeWidth={2.4} aria-hidden="true" />
+            <Home className="h-3.5 w-3.5 text-[#111111]" strokeWidth={2.4} aria-hidden="true" />
             <span>{t.nav.home}</span>
           </Link>
         )}

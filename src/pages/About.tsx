@@ -179,15 +179,15 @@ export function AboutPage({
             <button
               type="button"
               onClick={() => navigate("/menu")}
-              className="karam-gold-btn inline-flex items-center gap-1.5 rounded-full px-6 py-2.5 text-[14px] font-bold text-[#1a1204] sm:text-[15px]"
+              className="karam-gold-btn inline-flex items-center gap-1.5 rounded-full px-6 py-2.5 text-[14px] font-bold text-[#111111] sm:text-[15px]"
             >
               <span>{t.about.exploreMenu}</span>
-              <ChevronRight className="h-4.5 w-4.5 stroke-[2.6] text-[#1a1204] rtl:rotate-180" aria-hidden="true" />
+              <ChevronRight className="h-4.5 w-4.5 stroke-[2.6] text-[#111111] rtl:rotate-180" aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={handleBook}
-              className="karam-nav-pill px-6 py-2.5 font-body-serif text-[14px] font-bold text-[#1a1204] sm:text-[15px]"
+              className="karam-nav-pill px-6 py-2.5 font-body-serif text-[14px] font-bold text-[#111111] sm:text-[15px]"
             >
               {t.about.bookViaWhatsApp}
             </button>

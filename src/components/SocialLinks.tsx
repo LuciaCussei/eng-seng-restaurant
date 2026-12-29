@@ -6,10 +6,14 @@ interface SocialLinksProps {
   onUnconfiguredAction: (title: string, message: string) => void;
 }
 
-export function SocialLinks({ size = "md", onUnconfiguredAction }: SocialLinksProps) {
+export function SocialLinks({
+  size = "md",
+  onUnconfiguredAction,
+}: SocialLinksProps) {
   const { t } = useI18n();
   const btnSize = size === "sm" ? "h-9 w-9" : "h-10 w-10 sm:h-11 sm:w-11";
   const iconSize = size === "sm" ? "h-4.5 w-4.5" : "h-5 w-5 sm:h-[21px] sm:w-[21px]";
+  const btnStyle = "karam-social-btn";
 
   const directWhatsApp = RESTAURANT_CONFIG.socialLinks.whatsapp.trim();
   const whatsappUrl =
@@ -49,7 +53,7 @@ export function SocialLinks({ size = "md", onUnconfiguredAction }: SocialLinksPr
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t.meta.whatsAppAria}
-          className={`karam-social-btn flex ${btnSize} shrink-0 items-center justify-center rounded-full`}
+          className={`${btnStyle} flex ${btnSize} shrink-0 items-center justify-center rounded-full`}
         >
           {whatsAppIcon}
         </a>
@@ -63,7 +67,7 @@ export function SocialLinks({ size = "md", onUnconfiguredAction }: SocialLinksPr
             )
           }
           aria-label={t.meta.whatsAppAria}
-          className={`karam-social-btn flex ${btnSize} shrink-0 items-center justify-center rounded-full`}
+          className={`${btnStyle} flex ${btnSize} shrink-0 items-center justify-center rounded-full`}
         >
           {whatsAppIcon}
         </button>
@@ -75,7 +79,7 @@ export function SocialLinks({ size = "md", onUnconfiguredAction }: SocialLinksPr
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t.meta.facebookAria}
-          className={`karam-social-btn flex ${btnSize} shrink-0 items-center justify-center rounded-full`}
+          className={`${btnStyle} flex ${btnSize} shrink-0 items-center justify-center rounded-full`}
         >
           {facebookIcon}
         </a>
@@ -87,7 +91,7 @@ export function SocialLinks({ size = "md", onUnconfiguredAction }: SocialLinksPr
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t.meta.instagramAria}
-          className={`karam-social-btn flex ${btnSize} shrink-0 items-center justify-center rounded-full`}
+          className={`${btnStyle} flex ${btnSize} shrink-0 items-center justify-center rounded-full`}
         >
           {instagramIcon}
         </a>

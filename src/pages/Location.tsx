@@ -284,18 +284,18 @@ export function LocationPage({
                   href={effectiveDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="karam-gold-btn inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold text-[#1a1204]"
+                  className="karam-gold-btn inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold text-[#111111]"
                 >
-                  <Navigation className="h-4 w-4 text-[#1a1204]" aria-hidden="true" />
+                  <Navigation className="h-4 w-4 text-[#111111]" aria-hidden="true" />
                   <span>{t.location.getDirections}</span>
-                  <ExternalLink className="h-3.5 w-3.5 text-[#1a1204]" aria-hidden="true" />
+                  <ExternalLink className="h-3.5 w-3.5 text-[#111111]" aria-hidden="true" />
                 </a>
                 <button
                   type="button"
                   onClick={() => navigate("/booking")}
-                  className="karam-nav-pill inline-flex w-full items-center justify-center gap-2 px-5 py-2.5 font-body-serif text-[14px] font-bold text-[#1a1204]"
+                  className="karam-nav-pill inline-flex w-full items-center justify-center gap-2 px-5 py-2.5 font-body-serif text-[14px] font-bold text-[#111111]"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#1a1204]" aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4 text-[#111111]" aria-hidden="true" />
                   <span>{t.location.bookOrderWhatsApp}</span>
                 </button>
               </div>

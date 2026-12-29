@@ -691,7 +691,7 @@ a,
   }
 }
 
-/* Specular light sweep animation mimicking sunlight across a polished gold bar */
+/* Specular light sweep animation mimicking silk/lacquer luster across luxury white buttons */
 @keyframes karamGoldBarSheen {
   0% {
     transform: translateX(-140%) skewX(-22deg);
@@ -704,28 +704,26 @@ a,
   }
 }
 
-/* Luxurious shining gold-bar button finish */
+/* Luxury porcelain-white primary button finish (solid, crisp, refined) */
 .karam-gold-btn {
   overflow: hidden;
   background: linear-gradient(
-    155deg,
-    #fff6d3 0%,
-    #f2d27b 18%,
-    #cfa041 42%,
-    #fae7a4 58%,
-    #be8c2e 82%,
-    #eed07e 100%
+    160deg,
+    #ffffff 0%,
+    #f9fafb 38%,
+    #ffffff 62%,
+    #f2f4f7 100%
   );
-  color: var(--dark-text);
-  border: 1px solid rgba(255, 248, 212, 0.78);
+  color: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.98);
   box-shadow:
-    0 8px 22px rgba(0, 0, 0, 0.44),
-    0 0 18px rgba(231, 198, 115, 0.3),
-    inset 0 1.5px 1px rgba(255, 252, 235, 0.9),
-    inset 0 -2px 4px rgba(138, 92, 18, 0.55);
+    0 8px 22px rgba(0, 0, 0, 0.32),
+    0 0 14px rgba(255, 255, 255, 0.16),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -2px 4px rgba(15, 23, 42, 0.08);
   transition:
     transform 130ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 120ms ease,
+    background 120ms ease,
     box-shadow 160ms var(--motion-ease);
 }
 
@@ -741,11 +739,11 @@ a,
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 251, 224, 0.58) 50%,
+    rgba(255, 255, 255, 0.72) 50%,
     rgba(255, 255, 255, 0) 100%
   );
   pointer-events: none;
-  animation: karamGoldBarSheen 4.8s ease-in-out infinite;
+  animation: karamGoldBarSheen 5.2s ease-in-out infinite;
 }
 
 /* Disable continuous sheen loop on compact filter tabs and utility buttons */
@@ -755,33 +753,33 @@ a,
 }
 
 .karam-gold-btn:hover {
-  filter: brightness(1.06);
-  transform: translateY(-2px);
+  background: #ffffff;
+  transform: translateY(-1.5px);
   box-shadow:
-    0 12px 28px rgba(0, 0, 0, 0.48),
-    0 0 26px rgba(245, 216, 132, 0.48),
-    inset 0 1.5px 1.5px rgba(255, 253, 240, 0.95),
-    inset 0 -2px 4px rgba(138, 92, 18, 0.5);
+    0 12px 26px rgba(0, 0, 0, 0.36),
+    0 0 20px rgba(255, 255, 255, 0.28),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+    inset 0 -2px 4px rgba(15, 23, 42, 0.06);
 }
 
 .karam-gold-btn:active {
-  transform: translateY(0) scale(0.96);
-  filter: brightness(0.97);
+  transform: translateY(0) scale(0.97);
+  background: #f4f5f7;
 }
 
-/* Circular shining gold-bar button (WhatsApp & icon controls) */
+/* Circular luxury white icon button (WhatsApp, social, close & map controls) */
 .karam-social-btn {
   overflow: hidden;
   background:
-    radial-gradient(circle at 30% 24%, #fff8d8 0%, #f3d47d 28%, #d2a13e 68%, #9f6f1d 100%);
-  color: var(--dark-text);
-  border: 1.5px solid rgba(255, 247, 208, 0.85);
+    radial-gradient(circle at 30% 24%, #ffffff 0%, #fafbfc 55%, #eef0f3 100%);
+  color: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.98);
   box-shadow:
-    0 6px 16px rgba(0, 0, 0, 0.45),
-    0 0 16px rgba(231, 198, 115, 0.36),
-    inset 0 1.5px 2px rgba(255, 253, 238, 0.92),
-    inset 0 -2px 4px rgba(126, 82, 14, 0.6);
-  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), filter 120ms ease, box-shadow 140ms ease;
+    0 6px 16px rgba(0, 0, 0, 0.34),
+    0 0 12px rgba(255, 255, 255, 0.16),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 3px rgba(15, 23, 42, 0.08);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background 120ms ease, box-shadow 140ms ease;
 }
 
 .karam-social-btn:not(.fixed):not(.absolute) {
@@ -796,21 +794,21 @@ a,
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 252, 230, 0.62) 50%,
+    rgba(255, 255, 255, 0.72) 50%,
     rgba(255, 255, 255, 0) 100%
   );
   pointer-events: none;
-  animation: karamGoldBarSheen 4.4s ease-in-out infinite;
+  animation: karamGoldBarSheen 4.8s ease-in-out infinite;
 }
 
 .karam-social-btn:hover {
-  transform: scale(1.07);
-  filter: brightness(1.07);
+  background: #ffffff;
+  transform: scale(1.06);
   box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.5),
-    0 0 22px rgba(246, 220, 142, 0.52),
-    inset 0 1.5px 2px rgba(255, 253, 242, 0.95),
-    inset 0 -2px 4px rgba(126, 82, 14, 0.55);
+    0 8px 20px rgba(0, 0, 0, 0.38),
+    0 0 18px rgba(255, 255, 255, 0.28),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 3px rgba(15, 23, 42, 0.06);
 }
 
 .karam-social-btn:active {
@@ -871,6 +869,26 @@ a,
 .karam-liquid-glass:hover {
   border-color: rgba(255, 255, 255, 0.48);
   border-top-color: rgba(255, 255, 255, 0.66);
+}
+
+/* Centered frosted glass card inside FullScreenMenu over sharp exterior restaurant photo */
+.karam-menu-glass-card {
+  background-color: rgba(16, 20, 18, 0.30);
+  background-image: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 38%,
+    rgba(10, 12, 12, 0.36) 100%
+  );
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-top-color: rgba(255, 255, 255, 0.38);
+  border-left-color: rgba(255, 255, 255, 0.30);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
 }
 
 /* Frosted smoked glass for Menu & ChooseDishes cards */
@@ -942,18 +960,13 @@ a,
 }
 
 .karam-liquid-pill {
-  background-color: rgba(var(--karam-glass-r), var(--karam-glass-g), var(--karam-glass-b), 0.32);
-  background-image: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(10, 12, 16, var(--karam-glass-veil, 0.42)) 100%
-  );
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  border-top-color: rgba(255, 255, 255, 0.54);
+  background-color: rgba(16, 20, 22, 0.56);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-top-color: rgba(255, 255, 255, 0.42);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
     0 8px 22px rgba(0, 0, 0, 0.26);
   transition:
     border-color 200ms ease,
@@ -961,7 +974,7 @@ a,
 }
 
 .karam-liquid-pill:hover {
-  border-color: rgba(255, 255, 255, 0.64);
+  border-color: rgba(255, 255, 255, 0.56);
 }
 
 .karam-liquid-glass--selected {
@@ -979,7 +992,7 @@ a,
     0 0 0 1px rgba(245, 201, 40, 0.45);
 }
 
-/* Fullscreen Navigation Overlay (Reference 2) */
+/* Fullscreen Navigation Overlay */
 .fullscreen-menu {
   position: fixed;
   inset: 0;
@@ -989,7 +1002,7 @@ a,
   z-index: 9999;
   overflow-y: auto;
   overflow-x: hidden;
-  background-color: rgba(0, 26, 19, 0.34);
+  background-color: #0d0d0d;
   animation: karamOverlayFadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -1002,27 +1015,25 @@ a,
   }
 }
 
-/* Overlay & secondary navigation pill buttons — shining gold bar finish */
+/* Overlay & secondary navigation pill buttons — luxury solid porcelain white finish */
 .karam-nav-pill {
   overflow: hidden;
   background: linear-gradient(
-    155deg,
-    #fff5cf 0%,
-    #f1d179 18%,
-    #cfa041 42%,
-    #fae6a2 58%,
-    #be8c2e 82%,
-    #edd07c 100%
+    160deg,
+    #ffffff 0%,
+    #f9fafb 38%,
+    #ffffff 62%,
+    #f2f4f7 100%
   );
-  color: var(--dark-text);
-  border: 1.5px solid rgba(255, 247, 210, 0.82);
+  color: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.98);
   border-radius: 9999px;
   box-shadow:
-    0 8px 22px rgba(0, 0, 0, 0.45),
-    0 0 18px rgba(231, 198, 115, 0.26),
-    inset 0 1.5px 1px rgba(255, 252, 234, 0.9),
-    inset 0 -2px 4px rgba(138, 92, 18, 0.55);
-  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), filter 120ms ease, box-shadow 140ms ease;
+    0 8px 22px rgba(0, 0, 0, 0.28),
+    0 0 12px rgba(255, 255, 255, 0.14),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -2px 4px rgba(15, 23, 42, 0.08);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background 120ms ease, box-shadow 140ms ease;
 }
 
 .karam-nav-pill:not(.fixed):not(.absolute) {
@@ -1037,26 +1048,32 @@ a,
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 252, 230, 0.54) 50%,
+    rgba(255, 255, 255, 0.68) 50%,
     rgba(255, 255, 255, 0) 100%
   );
   pointer-events: none;
-  animation: karamGoldBarSheen 5.4s ease-in-out infinite;
+  animation: karamGoldBarSheen 5.6s ease-in-out infinite;
 }
 
 .karam-nav-pill:hover {
-  filter: brightness(1.06);
+  background: #ffffff;
   box-shadow:
-    0 10px 26px rgba(0, 0, 0, 0.52),
-    0 0 24px rgba(245, 216, 132, 0.44),
-    inset 0 1.5px 1.5px rgba(255, 253, 240, 0.95),
-    inset 0 -2px 4px rgba(138, 92, 18, 0.5);
+    0 10px 26px rgba(0, 0, 0, 0.34),
+    0 0 18px rgba(255, 255, 255, 0.24),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+    inset 0 -2px 4px rgba(15, 23, 42, 0.06);
   transform: translateY(-1px);
 }
 
 .karam-nav-pill:active {
-  transform: translateY(0) scale(0.965);
-  filter: brightness(0.97);
+  transform: translateY(0) scale(0.97);
+  background: #f4f5f7;
+}
+
+/* Clean dark text color for icons */
+.karam-btn-gold-icon,
+.karam-social-btn svg {
+  color: #111111;
 }
 
 /* Luxury champagne-gold metallic gradient typography for Eng Seng Restaurant logo */

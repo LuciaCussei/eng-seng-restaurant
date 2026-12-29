@@ -397,8 +397,8 @@ export function MenuPage({
                   }}
                   className={`flex h-[40px] shrink-0 items-center justify-center rounded-full px-4.5 text-[13.5px] whitespace-nowrap transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e7c673] active:scale-95 sm:h-[42px] sm:px-5 sm:text-[14.5px] ${
                     active
-                      ? "karam-gold-btn karam-no-sheen font-bold text-[#1a1204]"
-                      : "karam-liquid-pill font-semibold text-[#fbf0c4]"
+                      ? "karam-gold-btn karam-no-sheen font-bold text-[#111111]"
+                      : "karam-liquid-pill font-semibold text-white/90"
                   }`}
                 >
                   {getCategoryLabel(category.id, code)}

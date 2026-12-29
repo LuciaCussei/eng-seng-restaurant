@@ -69,14 +69,14 @@ export function CookieConsentBanner() {
           <button
             type="button"
             onClick={handleDecline}
-            className="karam-liquid-pill rounded-full px-3 py-1.5 font-ui text-[11.5px] font-semibold text-[#fbf0c4] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e7c673]"
+            className="karam-nav-pill karam-no-sheen rounded-full px-3.5 py-1.5 font-ui text-[11.5px] font-semibold text-[#111111] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             {t.cookies.decline}
           </button>
           <button
             type="button"
             onClick={handleAccept}
-            className="karam-gold-btn rounded-full px-4 py-1.5 font-ui text-[11.5px] font-bold text-[#1a1204] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fbf0c4]"
+            className="karam-gold-btn rounded-full px-4 py-1.5 font-ui text-[11.5px] font-bold text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             {t.cookies.accept}
           </button>
@@ -85,7 +85,7 @@ export function CookieConsentBanner() {
               type="button"
               onClick={() => setVisible(false)}
               aria-label={t.cookies.closeAria}
-              className="karam-liquid-pill flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#fbf0c4] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e7c673]"
+              className="karam-social-btn karam-no-sheen flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#111111] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <X className="h-3.5 w-3.5" strokeWidth={2.3} />
             </button>
