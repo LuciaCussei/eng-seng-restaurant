@@ -7,11 +7,36 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
+function preloadCriticalFonts() {
+  return {
+    name: 'preload-critical-fonts',
+    enforce: 'post' as const,
+    transformIndexHtml(html: string, ctx: { bundle?: Record<string, { fileName: string }> }) {
+      if (!ctx.bundle) return html;
+      const tags = Object.values(ctx.bundle)
+        .filter((item) => /great-vibes-latin-400-normal.*\.woff2$/i.test(item.fileName))
+        .map((item) => ({
+          tag: 'link',
+          attrs: {
+            rel: 'preload',
+            as: 'font',
+            type: 'font/woff2',
+            href: `/${item.fileName}`,
+            crossorigin: '',
+          },
+          injectTo: 'head' as const,
+        }));
+      return tags.length > 0 ? { html, tags } : html;
+    },
+  };
+}
+
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
+      preloadCriticalFonts(),
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: [
@@ -69,34 +94,6 @@ export default defineConfig(() => {
                 expiration: {
                   maxEntries: 800,
                   maxAgeSeconds: 60 * 60 * 24 * 30, // 30 days
-                },
-                cacheableResponse: {
-                  statuses: [0, 200],
-                },
-              },
-            },
-            {
-              urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-              handler: 'CacheFirst',
-              options: {
-                cacheName: 'google-fonts-cache',
-                expiration: {
-                  maxEntries: 12,
-                  maxAgeSeconds: 60 * 60 * 24 * 365,
-                },
-                cacheableResponse: {
-                  statuses: [0, 200],
-                },
-              },
-            },
-            {
-              urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-              handler: 'CacheFirst',
-              options: {
-                cacheName: 'gstatic-fonts-cache',
-                expiration: {
-                  maxEntries: 20,
-                  maxAgeSeconds: 60 * 60 * 24 * 365,
                 },
                 cacheableResponse: {
                   statuses: [0, 200],

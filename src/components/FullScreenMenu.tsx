@@ -8,7 +8,7 @@ import { SocialLinks } from "./SocialLinks";
 import { HERO_SLIDES } from "../context/BackgroundSyncContext";
 import { useI18n } from "../i18n/I18nContext";
 import { SUPPORTED_LANGUAGES } from "../i18n/languages";
-import { prefetchAllRoutes } from "../utils/routePrefetch";
+import { prefetchRouteByPath } from "../utils/routePrefetch";
 
 interface FullScreenMenuProps {
   isOpen: boolean;
@@ -30,7 +30,6 @@ export function FullScreenMenu({
       setLangOpen(false);
       return;
     }
-    prefetchAllRoutes();
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -144,43 +143,47 @@ export function FullScreenMenu({
             aria-label={t.nav.primaryPagesAria}
             className="flex w-full flex-col gap-2.5 sm:gap-3"
           >
-            <div className="karam-menu-item-enter" style={{ animationDelay: "15ms" }}>
+            <div className="karam-menu-item-enter" style={{ animationDelay: "0ms" }}>
               <NavigationButton
                 label={t.nav.home}
                 onClick={() => navigateFromMenu("/")}
               />
             </div>
 
-            <div className="karam-menu-item-enter" style={{ animationDelay: "40ms" }}>
+            <div className="karam-menu-item-enter" style={{ animationDelay: "18ms" }}>
               <NavigationButton
                 label={t.nav.menu}
+                onIntent={() => prefetchRouteByPath("/menu")}
                 onClick={() => navigateFromMenu("/menu")}
               />
             </div>
 
-            <div className="karam-menu-item-enter" style={{ animationDelay: "65ms" }}>
+            <div className="karam-menu-item-enter" style={{ animationDelay: "36ms" }}>
               <NavigationButton
                 label={t.nav.about}
+                onIntent={() => prefetchRouteByPath("/about")}
                 onClick={() => navigateFromMenu("/about")}
               />
             </div>
 
-            <div className="karam-menu-item-enter" style={{ animationDelay: "90ms" }}>
+            <div className="karam-menu-item-enter" style={{ animationDelay: "54ms" }}>
               <NavigationButton
                 label={t.nav.location}
+                onIntent={() => prefetchRouteByPath("/location")}
                 onClick={() => navigateFromMenu("/location")}
               />
             </div>
 
-            <div className="karam-menu-item-enter" style={{ animationDelay: "115ms" }}>
+            <div className="karam-menu-item-enter" style={{ animationDelay: "72ms" }}>
               <NavigationButton
                 label={t.nav.bookViaWhatsApp}
+                onIntent={() => prefetchRouteByPath("/booking")}
                 onClick={handleBookWhatsApp}
               />
             </div>
 
             {/* Language Selector — Luxury White Pill + Clean Solid White Expandable List */}
-            <div className="karam-menu-item-enter" style={{ animationDelay: "140ms" }}>
+            <div className="karam-menu-item-enter" style={{ animationDelay: "90ms" }}>
               <button
                 type="button"
                 onClick={() => setLangOpen((prev) => !prev)}

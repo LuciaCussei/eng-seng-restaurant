@@ -21,6 +21,7 @@ import {
   loadLocationPage,
   loadMenuPage,
   prefetchAllRoutes,
+  scheduleIdleRoutePrefetch,
 } from "./utils/routePrefetch";
 
 const AboutPage = lazy(loadAboutPage);
@@ -139,6 +140,8 @@ export default function App() {
     window.addEventListener("gmp-quota-exceeded", onQuotaExceeded);
     return () => window.removeEventListener("gmp-quota-exceeded", onQuotaExceeded);
   }, []);
+
+  useEffect(() => scheduleIdleRoutePrefetch(), []);
 
   const handleOpenMenu = useCallback(() => {
     prefetchAllRoutes();

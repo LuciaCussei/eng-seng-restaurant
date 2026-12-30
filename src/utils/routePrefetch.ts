@@ -41,20 +41,82 @@ export const loadLocationPage = () =>
 export const loadMenuPage = () =>
   retryDynamicImport(() => import("../pages/Menu").then((m) => ({ default: m.MenuPage })));
 
+const ROUTE_LOADERS = new Map<string, () => Promise<unknown>>([
+  ["/menu", loadMenuPage],
+  ["/about", loadAboutPage],
+  ["/location", loadLocationPage],
+  ["/booking", loadBookingPage],
+  ["/choose-dishes", loadChooseDishesPage],
+]);
+
+export function prefetchRouteByPath(path: string): void {
+  const loader = ROUTE_LOADERS.get(path);
+  if (loader) void loader();
+}
+
+function isDataSaverEnabled(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  return Boolean(conn?.saveData);
+}
+
 let prefetched = false;
 
 export function prefetchAllRoutes(): void {
-  if (prefetched || typeof window === "undefined") return;
+  if (prefetched || typeof window === "undefined" || isDataSaverEnabled()) return;
   prefetched = true;
-  void Promise.allSettled([
-    loadMenuPage(),
-    loadBookingPage(),
-    loadChooseDishesPage(),
-    loadAboutPage(),
-    loadLocationPage(),
-  ]).then((results) => {
-    if (results.some((result) => result.status === "rejected")) {
-      prefetched = false;
+  const loaders = [
+    loadMenuPage,
+    loadBookingPage,
+    loadLocationPage,
+    loadAboutPage,
+    loadChooseDishesPage,
+  ];
+  void (async () => {
+    let failed = false;
+    for (const loader of loaders) {
+      try {
+        await loader();
+      } catch {
+        failed = true;
+      }
     }
-  });
+    if (failed) prefetched = false;
+  })();
+}
+
+export function scheduleIdleRoutePrefetch(): () => void {
+  if (typeof window === "undefined" || isDataSaverEnabled()) {
+    return () => {};
+  }
+  const win = window as Window & {
+    requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+    cancelIdleCallback?: (id: number) => void;
+  };
+  let idleId: number | null = null;
+  let timerId: number | null = null;
+
+  const start = () => {
+    if (win.requestIdleCallback) {
+      idleId = win.requestIdleCallback(() => {
+        void loadMenuPage();
+      }, { timeout: 2500 });
+    } else {
+      timerId = window.setTimeout(() => {
+        void loadMenuPage();
+      }, 1500);
+    }
+  };
+
+  if (document.readyState === "complete") {
+    start();
+  } else {
+    window.addEventListener("load", start, { once: true });
+  }
+
+  return () => {
+    window.removeEventListener("load", start);
+    if (idleId !== null && win.cancelIdleCallback) win.cancelIdleCallback(idleId);
+    if (timerId !== null) window.clearTimeout(timerId);
+  };
 }

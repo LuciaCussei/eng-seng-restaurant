@@ -381,9 +381,9 @@ const RevealSlide = memo(function RevealSlide({ dish, index, onOpen }: RevealSli
               width={dish.width}
               height={dish.height}
               alt={localizedAlt}
-              loading={index < 2 ? "eager" : "lazy"}
+              loading="lazy"
               decoding="async"
-              fetchPriority={index === 0 ? "high" : "auto"}
+              fetchPriority="low"
               className={imgClass}
             />
           </ParallaxFrame>

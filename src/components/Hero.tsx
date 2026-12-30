@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { HERO_SLIDES } from "../context/BackgroundSyncContext";
 import { RESTAURANT_CONFIG } from "../data/restaurant";
 import { useI18n } from "../i18n/I18nContext";
+import { loadMenuPage } from "../utils/routePrefetch";
 import { BrandEmblem } from "./BrandEmblem";
 import { Header } from "./Header";
 import { MagneticButton } from "./Motion";
@@ -129,6 +130,9 @@ export function Hero({
               <MagneticButton>
                 <button
                   type="button"
+                  onPointerEnter={() => void loadMenuPage()}
+                  onTouchStart={() => void loadMenuPage()}
+                  onFocus={() => void loadMenuPage()}
                   onClick={() => navigate("/menu")}
                   className="karam-gold-btn group inline-flex items-center justify-center gap-2 rounded-full px-8 py-2.5 text-[15px] font-bold tracking-[0.02em] text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-11 sm:py-3 sm:text-[18px]"
                 >

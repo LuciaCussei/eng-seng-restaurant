@@ -36,6 +36,8 @@ export function CinematicBackground({ mode = "page" }: CinematicBackgroundProps)
   useEffect(() => {
     if (typeof window === "undefined" || totalSlides <= 1) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData) return;
 
     let cancelled = false;
     let timerId: number | null = null;

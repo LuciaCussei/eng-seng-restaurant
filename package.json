@@ -12,6 +12,11 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource/cinzel": "^6.0.1",
+    "@fontsource/great-vibes": "^6.0.3",
+    "@fontsource/libre-baskerville": "^6.0.2",
+    "@fontsource/lobster-two": "^6.0.0",
+    "@fontsource/plus-jakarta-sans": "^6.0.2",
     "@tailwindcss/vite": "^4.3.3",
     "@vis.gl/react-google-maps": "^1.10.2",
     "@vitejs/plugin-react": "^6.1.1",
