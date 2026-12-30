@@ -411,7 +411,6 @@ export function MenuPage({
             <section
               key={category.id}
               aria-labelledby={`menu-section-${category.id}`}
-              className={sectionIdx > 0 ? "karam-menu-section" : undefined}
             >
               {/* Category heading with gold diamond lines */}
               <div className="mb-4 flex items-center justify-center gap-3 sm:mb-6 sm:gap-5">

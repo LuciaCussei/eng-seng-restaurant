@@ -1,26 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --forest-green: #003c2c;
   --deep-green: #002b20;
-  --emerald-green: #005b3c;
   --gold: #e7c673;
-  --gold-light: #fbf0c4;
-  --gold-rich: #c99d4a;
-  --gold-deep: #8f651b;
   --gold-text: #f3dc93;
-  --gold-text-bright: #fcf0c6;
-  --gold-text-soft: #e0bf6c;
-  --white: #fcf0c6;
-  --dark-text: #1a1204;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --motion-ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
-  --motion-duration: 950ms;
   --karam-glass-r: 16;
   --karam-glass-g: 20;
   --karam-glass-b: 18;
-  --karam-glass-rgb: 16, 20, 18;
-  --karam-glass-veil: 0.36;
   --karam-glass-bg: rgba(16, 20, 18, 0.30);
   --karam-glass-sheen: linear-gradient(
     155deg,
@@ -28,7 +15,6 @@
     rgba(255, 255, 255, 0.04) 38%,
     rgba(10, 12, 12, 0.36) 100%
   );
-  --karam-glass-blur: blur(18px) saturate(135%);
   --karam-glass-border: rgba(255, 255, 255, 0.24);
   --karam-glass-border-top: rgba(255, 255, 255, 0.38);
   --karam-glass-border-left: rgba(255, 255, 255, 0.30);
@@ -180,17 +166,10 @@ a,
 }
 
 .karam-menu-card {
-  contain: layout style;
   transition:
     transform 280ms var(--motion-ease),
     border-color 240ms ease,
     box-shadow 280ms var(--motion-ease);
-}
-
-/* Skip offscreen menu section layout/paint work on long mobile scrolls */
-.karam-menu-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 560px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -382,7 +361,7 @@ a,
 }
 
 .karam-hero-header-enter {
-  animation: karamHeroHeaderEnter 0.42s var(--motion-ease) 0s both;
+  animation: karamHeroHeaderEnter 0.42s var(--motion-ease) 0s backwards;
 }
 
 .karam-hero-line-1 {
@@ -451,7 +430,7 @@ a,
 
 .karam-stagger-reveal--visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: none;
 }
 
 /* Noticeable GPU typography entrance driven by parent reveal class (zero extra observers) */
@@ -709,10 +688,10 @@ a,
 }
 
 .karam-cookie-enter {
-  animation: karamCookieEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+  animation: karamCookieEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) 80ms backwards;
 }
 
-/* Smooth GPU-composited route transition between pages */
+/* Smooth GPU-composited route transition between pages (backwards avoids holding a Backdrop Root transform) */
 @keyframes karamRouteEnter {
   from {
     opacity: 0;
@@ -725,7 +704,7 @@ a,
 }
 
 .karam-route-enter {
-  animation: karamRouteEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: karamRouteEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 /* Subtle futuristic zoom on desktop hover only (zero mobile overhead) */
@@ -937,7 +916,7 @@ a,
     0 24px 60px rgba(0, 0, 0, 0.44),
     inset 0 1px 0 rgba(255, 255, 255, 0.34),
     inset 0 -1px 0 rgba(255, 255, 255, 0.08);
-  animation: karamCookieEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: karamCookieEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 /* Unified frosted glass for Menu & ChooseDishes cards */
