@@ -150,6 +150,128 @@ export const FEATURED_DISH_ALTS: Record<string, Partial<Record<LanguageCode, str
   },
 };
 
+export interface FeaturedDishName {
+  /** Authentic Singapore dish name */
+  sg: string;
+  /** Authentic Chinese name as used in Singapore zi char / Eng Seng menu */
+  zh: string;
+}
+
+/**
+ * Verified authentic Singapore names matching the exact dishes shown in each
+ * of the 24 homepage featured photographs (inspected visually, no invented names).
+ */
+export const FEATURED_DISH_NAMES: Record<string, FeaturedDishName> = {
+  "eng-seng-01": {
+    sg: "Chilli Crab",
+    zh: "辣椒螃蟹",
+  },
+  "eng-seng-02": {
+    sg: "Black Pepper Crab",
+    zh: "黑胡椒螃蟹",
+  },
+  "eng-seng-03": {
+    sg: "Ginger & Spring Onion Crab",
+    zh: "姜葱螃蟹",
+  },
+  "eng-seng-04": {
+    sg: "Salad You Tiao",
+    zh: "沙律油条",
+  },
+  "eng-seng-05": {
+    sg: "Sweet & Sour Sliced Fish",
+    zh: "酸甜鱼片",
+  },
+  "eng-seng-06": {
+    sg: "Har Cheong Gai",
+    zh: "虾酱鸡",
+  },
+  "eng-seng-07": {
+    sg: "Mee Goreng",
+    zh: "马来炒面",
+  },
+  "eng-seng-08": {
+    sg: "Chilli Crab",
+    zh: "辣椒螃蟹",
+  },
+  "eng-seng-09": {
+    sg: "Qing Long Cai, French Bean & Black Pepper Crab",
+    zh: "青龙菜 · 四季豆 · 黑胡椒螃蟹",
+  },
+  "eng-seng-10": {
+    sg: "Black Pepper Crab",
+    zh: "黑胡椒螃蟹",
+  },
+  "eng-seng-11": {
+    sg: "Black Pepper Crab",
+    zh: "黑胡椒螃蟹",
+  },
+  "eng-seng-12": {
+    sg: "Mee Goreng",
+    zh: "马来炒面",
+  },
+  "eng-seng-13": {
+    sg: "Fried Bee Hoon & Black Pepper Crab",
+    zh: "炒米粉 · 黑胡椒螃蟹",
+  },
+  "eng-seng-14": {
+    sg: "Yang Zhou Fried Rice, Qing Long Cai & Sambal Lala",
+    zh: "扬州炒饭 · 青龙菜 · 叁峇啦啦",
+  },
+  "eng-seng-15": {
+    sg: "French Bean & Fried Popiah",
+    zh: "四季豆 · 炸春卷",
+  },
+  "eng-seng-16": {
+    sg: "Fried Bee Hoon & Sambal Lala",
+    zh: "炒米粉 · 叁峇啦啦",
+  },
+  "eng-seng-17": {
+    sg: "Har Cheong Gai, Qing Long Cai & Chilli Crab",
+    zh: "虾酱鸡 · 青龙菜 · 辣椒螃蟹",
+  },
+  "eng-seng-18": {
+    sg: "Wanton Mee, Sambal Lala & Sambal Kang Kong",
+    zh: "云吞面 · 叁峇啦啦 · 叁峇空心菜",
+  },
+  "eng-seng-19": {
+    sg: "Sambal Kang Kong",
+    zh: "叁峇空心菜",
+  },
+  "eng-seng-20": {
+    sg: "Kai Lan, HK Steamed Fish, Har Cheong Gai & Fried Rice",
+    zh: "芥兰 · 港蒸鱼 · 虾酱鸡 · 扬州炒饭",
+  },
+  "eng-seng-21": {
+    sg: "Black Pepper Crab",
+    zh: "黑胡椒螃蟹",
+  },
+  "eng-seng-22": {
+    sg: "Kai Lan, Chilli Crab w/ Mantou & HK Steamed Fish",
+    zh: "芥兰 · 辣椒螃蟹配馒头 · 港蒸鱼",
+  },
+  "eng-seng-23": {
+    sg: "Pai Gu Wang",
+    zh: "排骨王",
+  },
+  "eng-seng-24": {
+    sg: "Wanton Mee",
+    zh: "云吞面",
+  },
+};
+
+export function getFeaturedDishName(
+  id: string,
+  langCode: LanguageCode
+): { primary: string; secondary: string } {
+  const entry = FEATURED_DISH_NAMES[id];
+  if (!entry) return { primary: "", secondary: "" };
+  if (langCode === "zh") {
+    return { primary: entry.zh, secondary: entry.sg };
+  }
+  return { primary: entry.sg, secondary: entry.zh };
+}
+
 export function getFeaturedDishAlt(
   id: string,
   index: number,

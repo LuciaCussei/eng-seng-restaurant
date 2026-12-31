@@ -1,6 +1,6 @@
 import { memo, useMemo, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
-import { getFeaturedDishAlt } from "../i18n/featuredDishAlts";
+import { getFeaturedDishAlt, getFeaturedDishName } from "../i18n/featuredDishAlts";
 import { DishLightbox } from "./DishLightbox";
 import { MaskedTextReveal, ParallaxFrame, useRevealInView } from "./Motion";
 import { SafeImage } from "./SafeImage";
@@ -339,6 +339,7 @@ interface RevealSlideProps {
 const RevealSlide = memo(function RevealSlide({ dish, index, onOpen }: RevealSlideProps) {
   const { code, t } = useI18n();
   const localizedAlt = getFeaturedDishAlt(dish.id, index, code);
+  const dishName = getFeaturedDishName(dish.id, code);
   const { ref, isVisible } = useRevealInView<HTMLElement>({
     immediate: false,
     threshold: 0.04,
@@ -363,32 +364,47 @@ const RevealSlide = memo(function RevealSlide({ dish, index, onOpen }: RevealSli
       aria-label={t.hero.photoLabel(index + 1, CINEMATIC_DISHES.length)}
       className="relative z-10 flex w-full items-center justify-center px-2.5 py-3 sm:px-6 sm:py-5 md:px-10 md:py-7"
     >
-      <button
-        type="button"
-        onClick={() => onOpen(index)}
-        aria-label={t.hero.zoomImageAria(index + 1)}
-        className={`cinematic-frame group relative block cursor-pointer p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5c928] ${dish.sizeClass} ${dish.aspectClass} ${revealClass}`}
-      >
-        <div className="absolute inset-0 overflow-hidden">
-          <ParallaxFrame strength={dish.parallaxStrength ?? 10}>
-            <SafeImage
-              src={dish.image}
-              lqip={dish.lqip}
-              avifSrcSet={avifSrcSet}
-              webpSrcSet={webpSrcSet}
-              fallbackSrc={dish.image}
-              sizes={dish.sizes}
-              width={dish.width}
-              height={dish.height}
-              alt={localizedAlt}
-              loading="lazy"
-              decoding="async"
-              fetchPriority="low"
-              className={imgClass}
-            />
-          </ParallaxFrame>
-        </div>
-      </button>
+      <article className={`karam-card-glass flex flex-col overflow-hidden rounded-[26px] p-2 sm:p-2.5 ${dish.sizeClass}`}>
+        <button
+          type="button"
+          onClick={() => onOpen(index)}
+          aria-label={t.hero.zoomImageAria(index + 1)}
+          className={`group relative block w-full cursor-pointer overflow-hidden rounded-[18px] border border-[#fbf0c4]/30 karam-adaptive-slot p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5c928] sm:rounded-[22px] ${dish.aspectClass} ${revealClass}`}
+        >
+          <div className="absolute inset-0 overflow-hidden">
+            <ParallaxFrame strength={dish.parallaxStrength ?? 10}>
+              <SafeImage
+                src={dish.image}
+                lqip={dish.lqip}
+                avifSrcSet={avifSrcSet}
+                webpSrcSet={webpSrcSet}
+                fallbackSrc={dish.image}
+                sizes={dish.sizes}
+                width={dish.width}
+                height={dish.height}
+                alt={localizedAlt}
+                loading="lazy"
+                decoding="async"
+                fetchPriority="low"
+                className={imgClass}
+              />
+            </ParallaxFrame>
+          </div>
+        </button>
+
+        {dishName.primary && (
+          <div className="px-2.5 pt-3 pb-2 text-center sm:px-4 sm:pt-3.5 sm:pb-2.5">
+            <h3 className="font-display-serif text-[17px] leading-snug font-bold tracking-[0.02em] text-[#fbf0c4] [text-shadow:0_1px_6px_rgba(0,0,0,0.45)] sm:text-[21px]">
+              {dishName.primary}
+            </h3>
+            {dishName.secondary && (
+              <p className="font-body-serif mt-0.5 text-[13px] leading-snug font-medium tracking-[0.05em] text-[#e7c673] [text-shadow:0_1px_4px_rgba(0,0,0,0.4)] sm:text-[14.5px]">
+                {dishName.secondary}
+              </p>
+            )}
+          </div>
+        )}
+      </article>
     </section>
   );
 });
